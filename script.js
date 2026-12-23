@@ -86,6 +86,59 @@ const units = [
         frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
     },
 ];
+// Phiếu tính giá B-15A (Retreat Forest): phương án thanh toán, giá cuối theo phiếu, lịch thanh toán, quà tặng.
+Object.assign(units.find((u) => u.code === 'B-15A'), {
+    gift: 200000000,
+    methods: [
+        { id: 'chuan', label: 'Thanh toán theo tiến độ chuẩn (0%)', rate: 0, schedule: '' },
+        { id: 'htls', label: 'Vay NH có HTLS (0%)', rate: 0, schedule: '' },
+        { id: 'tts95', label: 'Thanh toán sớm 95% (12%)', rate: 0.12, schedule: '' },
+        { id: 'tts70', label: 'Thanh toán sớm 70% (9%)', rate: 0.09, schedule: '' },
+    ],
+    officialFinal: { chuan: 17212842835, htls: 17212842835, tts95: 15125064765, tts70: 15647009282 },
+    policy: [
+        'Thanh toán sớm 95%: chiết khấu 12%',
+        'Thanh toán sớm 70%: chiết khấu 9%',
+        'Không nhận bảo lãnh ngân hàng: chiết khấu 0,5% (đã gồm trong giá theo phiếu)',
+        'Quà tặng: 200 triệu, trừ thẳng vào giá',
+    ],
+    schedules: {
+        chuan: [
+            'Cọc 500 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1.244 tỷ',
+            'Ký HĐMB dự kiến: 01/10/2026 (10%)',
+            '10% mỗi đợt, không muộn hơn 20/10/2026, 20/01/2027, 20/04/2027, 20/07/2027: 1,713 tỷ mỗi đợt',
+            '45% khi bàn giao, dự kiến 01/12/2027: 7,859 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 787 triệu',
+        ],
+        htls: [
+            'Cọc 200 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1.544 tỷ',
+            'Ký HĐMB dự kiến: 01/10/2026 (10%)',
+            'Ngân hàng giải ngân 40% trong 30 ngày từ ký HĐMB: 6,854 tỷ',
+            '15% khi bàn giao, dự kiến 12/2027: 2,718 tỷ',
+            'Ngân hàng giải ngân 30% khi bàn giao: 5,140 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 787 triệu',
+        ],
+        tts95: [
+            'Cọc 500 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1.244 tỷ',
+            'Ký HĐMB dự kiến: 10/2026 (10%)',
+            '85% không muộn hơn ngày theo thông báo (chưa có ngày cụ thể): 14,633 tỷ',
+            'Phí bảo trì 78,7 triệu khi bàn giao (12/2027)',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 787 triệu',
+        ],
+        tts70: [
+            'Cọc 500 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1.244 tỷ',
+            'Ký HĐMB dự kiến: 10/2026 (10%)',
+            '60% không muộn hơn ngày theo thông báo (chưa có ngày cụ thể): 10,280 tỷ',
+            '25% khi bàn giao, dự kiến 12/2027: 4,432 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 787 triệu',
+        ],
+    },
+});
+
 
 const viewer = document.getElementById('viewer');
 const stage = document.getElementById('stage');
@@ -317,7 +370,9 @@ function setActiveLot(code) {
 function showUnit(u) {
     setActiveLot(u.code);
     const pricePerM2 = Math.round(u.price / u.landArea);
-    const gift = giftByType[u.type] || 0;
+    const gift = u.gift !== undefined ? u.gift : (giftByType[u.type] || 0);
+    const methods = u.methods || paymentMethods;
+    const addonsList = u.addOns || addOns;
     const infoRows = [
         ['Loại sản phẩm', u.type],
         ['Số tầng', u.floors],
@@ -331,10 +386,10 @@ function showUnit(u) {
         ['Giá bán gốc (gồm VAT, KPBT)', `${fmtBillion(u.price)} (${fmtVnd(u.price)})`],
     ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
 
-    const methodsHtml = paymentMethods.map((m) =>
+    const methodsHtml = methods.map((m) =>
         `<label class="opt"><input type="radio" name="pay" value="${m.id}"> ${m.label}</label>`
     ).join('');
-    const addOnsHtml = addOns.map((a) =>
+    const addOnsHtml = u.officialFinal ? '' : addonsList.map((a) =>
         `<label class="opt"><input type="checkbox" name="addon" value="${a.id}"> ${a.label} (${pct(a.rate)})</label>`
     ).join('')
         + (gift ? `<label class="opt"><input type="checkbox" name="addon" value="gift"> Quà tặng: trừ thẳng ${fmtBillion(gift)} vào giá bán</label>` : '');
@@ -376,30 +431,31 @@ function showUnit(u) {
 
     function recalc() {
         const picked = unitInfo.querySelector('input[name="pay"]:checked');
-        const method = picked ? paymentMethods.find((m) => m.id === picked.value) : null;
+        const method = picked ? methods.find((m) => m.id === picked.value) : null;
         const checked = [...unitInfo.querySelectorAll('input[name="addon"]:checked')].map((el) => el.value);
         const addonRate = checked
             .filter((v) => v !== 'gift')
-            .map((v) => addOns.find((a) => a.id === v).rate)
+            .map((v) => addonsList.find((a) => a.id === v).rate)
             .reduce((x, y) => x + y, 0);
         const giftOn = gift && checked.includes('gift');
         const methodRate = method ? method.rate : 0;
-        const discount = u.price * (methodRate + addonRate);
-        const afterDiscount = u.price - discount;
-        const giftAmount = giftOn ? gift : 0;
-        const finalPrice = afterDiscount - giftAmount;
+        const official = u.officialFinal && method ? u.officialFinal[method.id] : null;
+        const discount = official ? u.price - official : u.price * (methodRate + addonRate);
+        const afterDiscount = official ? official : u.price - discount;
+        const giftAmount = official ? 0 : (giftOn ? gift : 0);
+        const finalPrice = official ? official : afterDiscount - giftAmount;
 
         summary.innerHTML = `
             <table>
                 <tr><th>Tổng chiết khấu đã chọn (${pct(methodRate + addonRate)})</th><td>${fmtBillion(discount)}</td></tr>
                 <tr><th>Giá sau chiết khấu</th><td>${fmtBillion(afterDiscount)}</td></tr>
-                <tr><th>Quà tặng trừ thẳng vào giá${gift ? '' : ' (chưa có dữ liệu)'}</th><td>${giftOn ? '−' + fmtBillion(giftAmount) : (gift ? 'Không chọn' : '—')}</td></tr>
+                ${official ? `<tr><th>Đã gồm quà tặng ${fmtBillion(gift)} và ưu đãi theo phiếu tính giá</th><td>—</td></tr>` : `<tr><th>Quà tặng trừ thẳng vào giá${gift ? '' : ' (chưa có dữ liệu)'}</th><td>${giftOn ? '−' + fmtBillion(giftAmount) : (gift ? 'Không chọn' : '—')}</td></tr>`}
                 <tr class="final"><th>Giá thanh toán dự kiến</th><td>${fmtBillion(finalPrice)}</td></tr>
             </table>
-            <p class="note">Các mức chiết khấu được cộng dồn trên giá gốc. Cách tính cộng dồn chưa được xác nhận.</p>`;
+            <p class="note">${u.officialFinal ? 'Giá theo phiếu tính giá B-15A (PTG).' : 'Các mức chiết khấu được cộng dồn trên giá gốc. Cách tính cộng dồn chưa được xác nhận.'}</p>`;
 
         schedule.innerHTML = method
-            ? `<h4>Lịch thanh toán</h4><p>${method.schedule}</p>`
+            ? `<h4>Lịch thanh toán</h4>${u.schedules && u.schedules[method.id] ? '<ul>' + u.schedules[method.id].map((t) => `<li>${t}</li>`).join('') + '</ul>' : `<p>${method.schedule}</p>`}`
             : '<p class="note">Chọn phương thức thanh toán để xem lịch thanh toán.</p>';
     }
 
