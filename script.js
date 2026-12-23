@@ -424,7 +424,7 @@ function renderUnits() {
         el.className = `unit lot-label ${u.status || 'available'}`;
         el.style.left = `${cx}%`;
         el.style.top = `${cy}%`;
-        el.innerHTML = `<span class="lc">${u.code}</span><span class="lp">${fmtBillion(u.price)}</span>`;
+        el.innerHTML = `<span class="lpin"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#c2185b"/></svg></span><span class="lc">${u.code}</span><span class="lp">${fmtBillion(u.price)}</span>`;
         el.title = `${u.code} · ${fmtBillion(u.price)}`;
         el.addEventListener('click', (e) => { e.stopPropagation(); showUnit(u); });
         unitsLayer.appendChild(el);
