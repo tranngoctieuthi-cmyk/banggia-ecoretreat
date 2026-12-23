@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Retreat - Mặt Bằng Quỹ Căn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Eco Retreat · Hóc Môn</h1>
+            <p class="subtitle">Dự án xanh, thiên nhiên tươi mới</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="price-low">Giá thấp</button>
+                <button class="filter-btn" data-filter="price-high">Giá cao</button>
+                <button class="filter-btn" data-filter="available">Còn trống</button>
+            </div>
+            <div class="filter-group">
+                <input type="text" id="searchInput" class="search-box" placeholder="Tìm mã căn...">
+                <button class="filter-btn" id="filterBtn">Bộ lọc</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-item active" data-tab="overview">Tổng quan</div>
+            <div class="tab-item active" data-tab="floorplan">Mặt bằng quỹ căn</div>
+            <div class="tab-item" data-tab="pricelist">Bảng hàng</div>
+            <div class="tab-item" data-tab="policy">Chính sách</div>
+        </div>
+
+        <!-- Floor Plan Section -->
+        <div class="floorplan-section">
+            <div class="map-container">
+                <!-- Interactive Map -->
+                <div class="map-wrapper">
+                    <svg id="floorMap" class="floor-map" viewBox="0 0 1000 800">
+                        <!-- Background -->
+                        <rect width="1000" height="800" fill="#f0f0f0"/>
+
+                        <!-- Buildings/Blocks -->
+                        <!-- Block A -->
+                        <g class="block" data-block="A">
+                            <rect x="50" y="50" width="300" height="250" fill="#e8f5e9" stroke="#4caf50" stroke-width="2"/>
+                            <text x="200" y="190" text-anchor="middle" class="block-label">Khu A</text>
+                        </g>
+
+                        <!-- Block B -->
+                        <g class="block" data-block="B">
+                            <rect x="400" y="50" width="300" height="250" fill="#fff3e0" stroke="#ff9800" stroke-width="2"/>
+                            <text x="550" y="190" text-anchor="middle" class="block-label">Khu B</text>
+                        </g>
+
+                        <!-- Block C -->
+                        <g class="block" data-block="C">
+                            <rect x="750" y="50" width="200" height="250" fill="#e3f2fd" stroke="#2196f3" stroke-width="2"/>
+                            <text x="850" y="190" text-anchor="middle" class="block-label">Khu C</text>
+                        </g>
+
+                        <!-- Block D -->
+                        <g class="block" data-block="D">
+                            <rect x="50" y="350" width="250" height="300" fill="#f3e5f5" stroke="#9c27b0" stroke-width="2"/>
+                            <text x="175" y="510" text-anchor="middle" class="block-label">Khu D</text>
+                        </g>
+
+                        <!-- Block E -->
+                        <g class="block" data-block="E">
+                            <rect x="350" y="350" width="350" height="300" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+                            <text x="525" y="510" text-anchor="middle" class="block-label">Khu E</text>
+                        </g>
+
+                        <!-- Block F -->
+                        <g class="block" data-block="F">
+                            <rect x="750" y="350" width="200" height="300" fill="#ede7f6" stroke="#673ab7" stroke-width="2"/>
+                            <text x="850" y="510" text-anchor="middle" class="block-label">Khu F</text>
+                        </g>
+                    </svg>
+
+                    <!-- Zoom Controls -->
+                    <div class="zoom-controls">
+                        <button class="zoom-btn" id="zoomIn">+</button>
+                        <button class="zoom-btn" id="zoomOut">−</button>
+                    </div>
+                </div>
+
+                <!-- Units Info Panel -->
+                <div class="units-panel">
+                    <div class="panel-header">Danh sách căn hộ</div>
+                    <div class="units-list" id="unitsList">
+                        <!-- Units will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend">
+                <div class="legend-title">Chuyên từ:</div>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #e8f5e9; border: 2px solid #4caf50;"></span>
+                        <span>Khu A - Xây dựng</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #fff3e0; border: 2px solid #ff9800;"></span>
+                        <span>Khu B - Hoàn thiện</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #e3f2fd; border: 2px solid #2196f3;"></span>
+                        <span>Khu C - Sẵn sàng</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #f3e5f5; border: 2px solid #9c27b0;"></span>
+                        <span>Khu D - Giữ chỗ</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #fce4ec; border: 2px solid #e91e63;"></span>
+                        <span>Khu E - Đã bán</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #ede7f6; border: 2px solid #673ab7;"></span>
+                        <span>Khu F - Tri ân</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unit Detail Modal -->
+    <div class="modal" id="unitModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- Unit details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
