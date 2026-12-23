@@ -1,6 +1,11 @@
 // Căn hộ: x, y là tọa độ tính bằng % chiều rộng/chiều cao ảnh mặt bằng (0–100).
 // Điền dữ liệu giỏ hàng vào đây sau khi có tọa độ từng căn.
-const units = [];
+const units = [
+    { code: 'TN3-19A', x: 52.8, y: 42.4, status: 'available', price: '10,05 tỷ' },
+    { code: 'HH2-08', x: 40.9, y: 42.4, status: 'available', price: '12,09 tỷ' },
+    { code: 'TN-42', x: 46.0, y: 39.8, status: 'available', price: '13,76 tỷ' },
+    { code: 'HH2-16', x: 40.9, y: 47.2, status: 'available', price: '11,99 tỷ' },
+];
 
 const viewer = document.getElementById('viewer');
 const stage = document.getElementById('stage');
