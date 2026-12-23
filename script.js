@@ -233,6 +233,18 @@ const typeImages = {
     'Nhà phố Trung tâm': ['images/nha-pho-trung-tam-1.jpg', 'images/nha-pho-trung-tam-2.jpg'],
 };
 
+const typeLayouts = {
+    'Nhà phố Trung tâm': [
+        { src: 'images/nha-pho-trung-tam-tang1.jpg', label: 'Mặt bằng tầng 1' },
+        { src: 'images/nha-pho-trung-tam-tang2.jpg', label: 'Mặt bằng tầng 2' },
+        { src: 'images/nha-pho-trung-tam-tang3.jpg', label: 'Mặt bằng tầng 3' },
+    ],
+};
+
+const typeVideos = {
+    'Nhà phố Trung tâm': 'images/nha-pho-trung-tam-room-tour.mp4',
+};
+
 const giftByType = {
     'Nhà phố Trung tâm': 150000000,
     'Nhà phố Vườn': 50000000,
@@ -280,8 +292,13 @@ function showUnit(u) {
     ).join('');
 
     const typeImgs = typeImages[u.type] || [];
-    const gallery = typeImgs.length
-        ? `<h4>Nhà mẫu</h4><div class="type-gallery">${typeImgs.map((src) => `<img src="${src}" alt="${u.type}" loading="lazy">`).join('')}</div>`
+    const layouts = typeLayouts[u.type] || [];
+    const video = typeVideos[u.type];
+    const gallery = (typeImgs.length || layouts.length || video)
+        ? `<h4>Nhà mẫu</h4>
+           ${video ? `<video class="type-video" src="${video}" controls playsinline preload="metadata"></video>` : ''}
+           <div class="type-gallery">${typeImgs.map((src) => `<img src="${src}" alt="${u.type}" loading="lazy">`).join('')}</div>
+           ${layouts.length ? `<h4>Mặt bằng các tầng</h4><div class="type-gallery">${layouts.map((l) => `<figure><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`).join('')}</div>` : ''}`
         : '';
 
     const policy = u.policy
