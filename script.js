@@ -549,63 +549,15 @@ function buildZaloMessage(u, unitInfo) {
     return lines.join('\n');
 }
 
-function buildInfoCanvas(u, unitInfo) {
-    const info = selectedInfo(unitInfo);
-    const rows = panelRows(unitInfo).filter(([k]) => !k.startsWith('Chọn') && !k.startsWith('Phương thức'));
-    const W = 760, PAD = 28, LH = 26;
-    const c = document.createElement('canvas');
-    const ctx = c.getContext('2d');
-    const wrapLines = (text, maxW) => {
-        const words = text.split(' '); const out = []; let cur = '';
-        words.forEach((w) => {
-            const t = cur ? cur + ' ' + w : w;
-            if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
-        });
-        if (cur) out.push(cur);
-        return out;
-    };
-    ctx.font = '16px sans-serif';
-    const body = [];
-    rows.forEach(([k, v]) => body.push({ text: `${k}: ${v}`, bold: false }));
-    if (info.payLabel) body.push({ text: `Phương án: ${info.payLabel}`, bold: true });
-    if (info.finalText) body.push({ text: `Giá thanh toán dự kiến: ${info.finalText}`, bold: true, color: '#c2185b' });
-    if (info.schedule.length) {
-        body.push({ text: 'Lịch thanh toán:', bold: true });
-        info.schedule.forEach((t) => body.push({ text: `• ${t}`, bold: false }));
-    }
-    const contentW = W - PAD * 2;
-    const laid = [];
-    body.forEach((b) => {
-        ctx.font = b.bold ? 'bold 16px sans-serif' : '16px sans-serif';
-        wrapLines(b.text, contentW).forEach((l) => laid.push({ text: l, bold: b.bold, color: b.color }));
-    });
-    c.width = W;
-    c.height = PAD * 2 + 70 + laid.length * LH + 20;
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#2d5f4f'; ctx.fillRect(0, 0, W, 60);
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(`Eco Retreat · Căn ${u.code}`, PAD, 39);
-    let y = 60 + PAD;
-    laid.forEach((l) => {
-        ctx.font = l.bold ? 'bold 16px sans-serif' : '16px sans-serif';
-        ctx.fillStyle = l.color || '#1b1b1b';
-        ctx.fillText(l.text, PAD, y);
-        y += LH;
-    });
-    return c;
-}
-
 const SALES_CONTACT = { name: 'THI ECO', phone: '0911693736' };
-
 
 function finalPriceOf(u, m) {
     return (u.officialFinal && u.officialFinal[m.id] != null) ? u.officialFinal[m.id] : u.price * (1 - m.rate);
 }
 
 function scheduleOf(u, m) {
-    const raw = (u.schedules && u.schedules[m.id]) ? u.schedules[m.id]
+    return (u.schedules && u.schedules[m.id]) ? u.schedules[m.id]
         : (u.officialFinal ? [] : rhScheduleLines(m.id, finalPriceOf(u, m)));
-    return raw.map((l) => (typeof l === 'string' ? l : l.t));
 }
 
 function buildQuoteSheetHtml(u) {
@@ -618,12 +570,12 @@ function buildQuoteSheetHtml(u) {
     const today = new Date().toLocaleDateString('vi-VN');
     const compare = methods.map((m) => {
         const f = finalPriceOf(u, m);
-        return `<tr><td>${m.label}</td><td class="num">${fmtBillion(f)}</td><td class="num">${fmtVnd(f)}</td><td class="num">${(f / u.landArea / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>`;
+        return `<tr><td>${m.label}</td><td class="num"><strong>${fmtBillion(f)}</strong><div class="qs-price-bar"><i style="width:${Math.min(100, (f / u.price) * 100).toFixed(1)}%"></i></div></td><td class="num">${fmtVnd(f)}</td><td class="num">${(f / u.landArea / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>`;
     }).join('');
     const schedules = methods.map((m) => {
         const lines = scheduleOf(u, m);
         return `<div class="qs-sch"><h3>${m.label}</h3>${lines.length
-            ? `<ol>${lines.map((t) => `<li>${t}</li>`).join('')}</ol>`
+            ? renderTimeline(lines)
             : '<p>Lịch thanh toán chưa có dữ liệu.</p>'}</div>`;
     }).join('');
     return `
@@ -722,12 +674,9 @@ function showUnit(u) {
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
         <div class="summary"></div>
-        <button type="button" class="pill-btn quote-toggle">Bảng giá tạm tính</button>
-        <div class="quote-table" hidden></div>
         <div class="schedule"></div>` : '<p class="note">Chiết khấu và chính sách bán hàng của khu này chưa có dữ liệu.</p>'}
         <div class="share-row">
             <button type="button" class="pill-btn copy-text">Sao chép tin nhắn Zalo</button>
-            <button type="button" class="pill-btn copy-img">Sao chép ảnh</button>
             <button type="button" class="pill-btn quote-sheet-btn">Phiếu tính giá</button>
             <span class="copy-msg" aria-live="polite"></span>
         </div>
@@ -756,35 +705,6 @@ function showUnit(u) {
             flash('Không sao chép được. Hãy chọn và copy thủ công.');
         }
     });
-    unitInfo.querySelector('.copy-img').addEventListener('click', async () => {
-        const canvas = buildInfoCanvas(u, unitInfo);
-        canvas.toBlob(async (blob) => {
-            try {
-                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-                flash('Đã sao chép ảnh.');
-            } catch (e) {
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = `${u.code}.png`;
-                a.click();
-                flash('Trình duyệt chặn sao chép, đã tải ảnh về.');
-            }
-        }, 'image/png');
-    });
-
-    const quoteBtn = unitInfo.querySelector('.quote-toggle');
-    const quoteBox = unitInfo.querySelector('.quote-table');
-    if (quoteBtn) {
-        quoteBtn.addEventListener('click', () => {
-            if (!quoteBox.hidden) { quoteBox.hidden = true; return; }
-            const rows = methods.map((m) => {
-                const final = u.officialFinal ? u.officialFinal[m.id] : (u.price * (1 - m.rate) - gift);
-                return `<tr><th>${m.label}</th><td>${fmtBillion(final)}</td></tr>`;
-            }).join('');
-            quoteBox.innerHTML = `<h4>Bảng giá tạm tính</h4><table>${rows}</table><p class="note">${u.officialFinal ? 'Số liệu theo phiếu tính giá.' : 'Tính theo chiết khấu phương án, đã trừ quà tặng.'}</p>`;
-            quoteBox.hidden = false;
-        });
-    }
     const schedule = unitInfo.querySelector('.schedule');
 
     function recalc() {

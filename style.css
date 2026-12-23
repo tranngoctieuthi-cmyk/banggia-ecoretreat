@@ -350,3 +350,21 @@ body.qs-open { overflow: hidden; }
 }
 .qs-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .qs-wrap table { min-width: 520px; }
+.qs-price-bar { height: 6px; background: #e8efeb; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.qs-price-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2d5f4f, #4caf50); border-radius: 3px; }
+.qs-sch .tl { margin-left: 18px; }
+.qs-sch .tl-dot { left: -43px; }
+/* highlighted contact card */
+.contact-row { background: linear-gradient(135deg, #2d5f4f, #1f4a3c); color: #fff; border-radius: 12px; padding: 12px 14px; margin: 10px 0 12px; box-shadow: 0 4px 12px rgba(31,74,60,0.3); }
+.contact-name { color: #ffe082; font-size: 16px; letter-spacing: 0.4px; text-transform: uppercase; }
+.contact-btn { padding: 10px 22px; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+.contact-btn.call { background: #ffffff; color: #2d5f4f; }
+.contact-btn.zalo { background: #0068ff; color: #fff; }
+.qs-price-bar { height: 6px; background: #e8efeb; border-radius: 3px; margin-top: 4px; overflow: hidden; }
+.qs-price-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2d5f4f, #4caf50); border-radius: 3px; }
+.qs-sch .tl { margin-left: 18px; }
+.contact-row { background: linear-gradient(135deg, #2d5f4f, #1f4a3c); color: #fff; border-radius: 12px; padding: 12px 14px; margin: 10px 0 12px; box-shadow: 0 4px 12px rgba(31,74,60,0.3); }
+.contact-name { color: #ffe082; font-size: 16px; letter-spacing: 0.4px; text-transform: uppercase; }
+.contact-btn { padding: 10px 22px; font-size: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+.contact-btn.call { background: #ffffff; color: #2d5f4f; }
+.contact-btn.zalo { background: #0068ff; color: #fff; }
