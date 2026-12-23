@@ -177,3 +177,4 @@ body {
 .unit-info ul { padding-left: 18px; margin-top: 4px; }
 .unit-info li { margin: 3px 0; }
 .unit-info .note { margin-top: 12px; color: #7a8a84; font-style: italic; }
+.unit-info td.pending { color: #9aa7a2; font-weight: 400; font-style: italic; }

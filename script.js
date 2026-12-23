@@ -180,6 +180,21 @@ function fmtM2(n) {
     return n.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' m²';
 }
 
+const discountOptions = [
+    { label: 'Ưu đãi thành viên thân thiết', rate: 0.005 },
+    { label: 'Không nhận bảo lãnh ngân hàng', rate: 0.005 },
+];
+
+function discountRows(u) {
+    const options = discountOptions.map((d) =>
+        `<tr><th>${d.label} (${(d.rate * 100).toLocaleString('vi-VN')}%)</th><td>${fmtBillion(u.price * d.rate)}</td></tr>`
+    ).join('');
+    const gift = u.gift
+        ? `<tr><th>Quà tặng (trừ thẳng vào giá)</th><td>${fmtBillion(u.gift)}</td></tr>`
+        : '<tr><th>Quà tặng (trừ thẳng vào giá)</th><td class="pending">Chưa có dữ liệu</td></tr>';
+    return options + gift;
+}
+
 function showUnit(u) {
     const pricePerM2 = Math.round(u.price / u.landArea);
     const rows = [
@@ -194,10 +209,13 @@ function showUnit(u) {
         ['Giá bán (gồm VAT, KPBT)', `${fmtBillion(u.price)} (${fmtVnd(u.price)})`],
         ['Đơn giá đất / m²', fmtVnd(pricePerM2)],
     ];
-    const table = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+    const table = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + discountRows(u);
     const policy = u.policy
         ? `<h4>Chính sách bán hàng</h4><ul>${u.policy.map((t) => `<li>${t}</li>`).join('')}</ul>`
         : '<p class="note">Chính sách và lịch thanh toán riêng cho căn này chưa có trong dữ liệu.</p>';
+    const schedule = u.paymentSchedule
+        ? `<h4>Chiết khấu theo lịch thanh toán</h4><ul>${u.paymentSchedule.map((t) => `<li>${t}</li>`).join('')}</ul>`
+        : '<p class="note">Chiết khấu theo lịch thanh toán chưa có dữ liệu.</p>';
     unitInfo.innerHTML = `
         <div class="unit-info-head">
             <strong>${u.code}</strong>
@@ -205,6 +223,7 @@ function showUnit(u) {
         </div>
         <table>${table}</table>
         ${policy}
+        ${schedule}
     `;
     unitInfo.hidden = false;
     unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
