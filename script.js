@@ -149,6 +149,7 @@ function renderUnits() {
 const zonePlans = {
     'rung-hong': { src: 'plans/rung-hong.jpg', alt: 'Mặt bằng Rừng Hồng' },
     'retreat-forest': { src: 'plans/retreat-forest.jpg', alt: 'Mặt bằng Retreat Forest' },
+    'rung-phuong': { src: 'plans/rung-phuong.jpg', alt: 'Mặt bằng Rừng Phượng' },
 };
 
 document.querySelectorAll('.zone-btn').forEach((btn) => {
