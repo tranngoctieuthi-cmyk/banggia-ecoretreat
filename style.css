@@ -178,3 +178,8 @@ body {
 .unit-info li { margin: 3px 0; }
 .unit-info .note { margin-top: 12px; color: #7a8a84; font-style: italic; }
 .unit-info td.pending { color: #9aa7a2; font-weight: 400; font-style: italic; }
+.unit-info fieldset.opts { border: 1px solid #e3e9e6; border-radius: 6px; padding: 8px 10px; margin-top: 8px; }
+.unit-info fieldset.opts legend { font-weight: 600; color: #2d5f4f; padding: 0 4px; }
+.unit-info .opt { display: block; padding: 4px 0; cursor: pointer; font-weight: 500; }
+.unit-info .summary table tr.final th, .unit-info .summary table tr.final td { font-size: 15px; color: #c2185b; }
+.unit-info .schedule p { margin-top: 4px; }

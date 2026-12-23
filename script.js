@@ -199,26 +199,27 @@ const giftByType = {
     'Biệt thự phố': 100000000,
 };
 
-const discountOptions = [
-    { label: 'Ưu đãi thành viên thân thiết', rate: 0.005 },
-    { label: 'Không nhận bảo lãnh ngân hàng', rate: 0.005 },
+const paymentMethods = [
+    { id: 'tts95', label: 'TTS 95% (đến khi nhận nhà)', rate: 0.15, schedule: 'Chiết khấu 15%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'tts70', label: 'TTS 70%', rate: 0.11, schedule: 'Chiết khấu 11%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'ttc', label: 'TT chuẩn', rate: 0.02, schedule: 'Chiết khấu 2%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'htls', label: 'HTLS + ân hạn gốc 10% | 30 tháng', rate: 0, schedule: 'Không chiết khấu. Ân hạn gốc 30 tháng, kỳ đóng tiền chi tiết chưa có dữ liệu.' },
 ];
 
-function discountRows(u) {
-    const options = discountOptions.map((d) =>
-        `<tr><th>${d.label} (${(d.rate * 100).toLocaleString('vi-VN')}%)</th><td>${fmtBillion(u.price * d.rate)}</td></tr>`
-    ).join('');
-    const gift = giftByType[u.type];
-    const giftRow = gift
-        ? `<tr><th>Quà tặng (trừ thẳng vào giá)</th><td>${fmtBillion(gift)}</td></tr>
-           <tr><th>Giá sau trừ quà tặng</th><td>${fmtBillion(u.price - gift)}</td></tr>`
-        : '<tr><th>Quà tặng (trừ thẳng vào giá)</th><td class="pending">Chưa có dữ liệu</td></tr>';
-    return options + giftRow;
+const addOns = [
+    { id: 'open', label: 'Giao dịch trong ngày mở bán', rate: 0.01 },
+    { id: 'loyal', label: 'Ưu đãi thành viên thân thiết', rate: 0.005 },
+    { id: 'bank', label: 'Không nhận bảo lãnh ngân hàng', rate: 0.005 },
+];
+
+function pct(r) {
+    return (r * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + '%';
 }
 
 function showUnit(u) {
     const pricePerM2 = Math.round(u.price / u.landArea);
-    const rows = [
+    const gift = giftByType[u.type] || 0;
+    const infoRows = [
         ['Loại sản phẩm', u.type],
         ['Số tầng', u.floors],
         ['Hướng', u.orientation],
@@ -227,27 +228,67 @@ function showUnit(u) {
         ['Tổng diện tích sàn', fmtM2(u.floorArea)],
         ['Mặt ngang', u.frontage],
         ['Chiều cao tầng 1', u.floor1Height],
-        ['Giá bán (gồm VAT, KPBT)', `${fmtBillion(u.price)} (${fmtVnd(u.price)})`],
         ['Đơn giá đất / m²', fmtVnd(pricePerM2)],
-    ];
-    const table = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('') + discountRows(u);
+        ['Giá bán gốc (gồm VAT, KPBT)', `${fmtBillion(u.price)} (${fmtVnd(u.price)})`],
+    ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+
+    const methodsHtml = paymentMethods.map((m) =>
+        `<label class="opt"><input type="radio" name="pay" value="${m.id}"> ${m.label}</label>`
+    ).join('');
+    const addOnsHtml = addOns.map((a) =>
+        `<label class="opt"><input type="checkbox" name="addon" value="${a.id}"> ${a.label} (${pct(a.rate)})</label>`
+    ).join('');
+
     const policy = u.policy
         ? `<h4>Chính sách bán hàng</h4><ul>${u.policy.map((t) => `<li>${t}</li>`).join('')}</ul>`
-        : '<p class="note">Chính sách và lịch thanh toán riêng cho căn này chưa có trong dữ liệu.</p>';
-    const schedule = u.paymentSchedule
-        ? `<h4>Chiết khấu theo lịch thanh toán</h4><ul>${u.paymentSchedule.map((t) => `<li>${t}</li>`).join('')}</ul>`
-        : '<p class="note">Chiết khấu theo lịch thanh toán chưa có dữ liệu.</p>';
+        : '<p class="note">Chính sách riêng cho căn này chưa có trong dữ liệu.</p>';
+
     unitInfo.innerHTML = `
         <div class="unit-info-head">
             <strong>${u.code}</strong>
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
-        <table>${table}</table>
+        <table>${infoRows}</table>
+        <h4>Chọn chiết khấu</h4>
+        <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
+        <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
+        <div class="summary"></div>
+        <div class="schedule"></div>
         ${policy}
-        ${schedule}
     `;
     unitInfo.hidden = false;
     unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
+
+    const summary = unitInfo.querySelector('.summary');
+    const schedule = unitInfo.querySelector('.schedule');
+
+    function recalc() {
+        const picked = unitInfo.querySelector('input[name="pay"]:checked');
+        const method = picked ? paymentMethods.find((m) => m.id === picked.value) : null;
+        const addonRate = [...unitInfo.querySelectorAll('input[name="addon"]:checked')]
+            .map((el) => addOns.find((a) => a.id === el.value).rate)
+            .reduce((x, y) => x + y, 0);
+        const methodRate = method ? method.rate : 0;
+        const discount = u.price * (methodRate + addonRate);
+        const afterDiscount = u.price - discount;
+        const finalPrice = afterDiscount - gift;
+
+        summary.innerHTML = `
+            <table>
+                <tr><th>Tổng chiết khấu đã chọn (${pct(methodRate + addonRate)})</th><td>${fmtBillion(discount)}</td></tr>
+                <tr><th>Giá sau chiết khấu</th><td>${fmtBillion(afterDiscount)}</td></tr>
+                <tr><th>Quà tặng trừ thẳng vào giá</th><td>${gift ? fmtBillion(gift) : '<span class="pending">Chưa có dữ liệu</span>'}</td></tr>
+                <tr class="final"><th>Giá thanh toán dự kiến</th><td>${fmtBillion(finalPrice)}</td></tr>
+            </table>
+            <p class="note">Các mức chiết khấu được cộng dồn trên giá gốc. Cách tính cộng dồn chưa được xác nhận.</p>`;
+
+        schedule.innerHTML = method
+            ? `<h4>Lịch thanh toán</h4><p>${method.schedule}</p>`
+            : '<p class="note">Chọn phương thức thanh toán để xem lịch thanh toán.</p>';
+    }
+
+    unitInfo.querySelectorAll('input').forEach((el) => el.addEventListener('change', recalc));
+    recalc();
 }
 
 function renderUnits() {
