@@ -73,7 +73,7 @@ const units = [
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
         landArea: 144, buildArea: 104.5, floorArea: 298.2, price: 12100000000,
         frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
-        poster: 'images/unit-hh6-09a.jpg',
+        poster: 'images/unit-hh6-09a.jpg', video: 'videos/hh6-09a.mp4',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
