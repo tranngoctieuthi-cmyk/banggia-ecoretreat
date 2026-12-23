@@ -411,6 +411,11 @@ const typeLayouts = {
         { src: 'images/nha-pho-trung-tam-tang2.jpg', label: 'Mặt bằng tầng 2' },
         { src: 'images/nha-pho-trung-tam-tang3.jpg', label: 'Mặt bằng tầng 3' },
     ],
+    'Nhà phố Vườn': [
+        { src: 'images/nha-pho-vuon-tang1.jpg', label: 'Mặt bằng tầng 1' },
+        { src: 'images/nha-pho-vuon-tang2.jpg', label: 'Mặt bằng tầng 2' },
+        { src: 'images/nha-pho-vuon-tang3.jpg', label: 'Mặt bằng tầng 3' },
+    ],
 };
 
 const typeVideos = {
