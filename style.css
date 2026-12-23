@@ -389,3 +389,6 @@ body.qs-open { overflow: hidden; }
 .contact-row { grid-template-columns: 1fr; }
 .contact-line { margin: 0; text-align: center; font-size: 17px; font-weight: 800; color: #0f3d2d; }
 .contact-btn.zalo { min-height: 76px; font-size: 22px; font-weight: 900; border-radius: 18px; box-shadow: 0 10px 24px rgba(0,104,255,0.35); }
+
+/* Ẩn badge "Powered by Netlify" do Netlify tự chèn vào gói miễn phí */
+#netlify-badge, [id^="netlify-badge"], a[href*="netlify.com/?utm"], a[href^="https://www.netlify.com"][class*="badge"], div[class*="netlify-badge"] { display: none !important; }
