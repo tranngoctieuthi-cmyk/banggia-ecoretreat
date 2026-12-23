@@ -289,7 +289,8 @@ function showUnit(u) {
     ).join('');
     const addOnsHtml = addOns.map((a) =>
         `<label class="opt"><input type="checkbox" name="addon" value="${a.id}"> ${a.label} (${pct(a.rate)})</label>`
-    ).join('');
+    ).join('')
+        + (gift ? `<label class="opt"><input type="checkbox" name="addon" value="gift"> Quà tặng: trừ thẳng ${fmtBillion(gift)} vào giá bán</label>` : '');
 
     const typeImgs = typeImages[u.type] || [];
     const layouts = typeLayouts[u.type] || [];
@@ -329,19 +330,23 @@ function showUnit(u) {
     function recalc() {
         const picked = unitInfo.querySelector('input[name="pay"]:checked');
         const method = picked ? paymentMethods.find((m) => m.id === picked.value) : null;
-        const addonRate = [...unitInfo.querySelectorAll('input[name="addon"]:checked')]
-            .map((el) => addOns.find((a) => a.id === el.value).rate)
+        const checked = [...unitInfo.querySelectorAll('input[name="addon"]:checked')].map((el) => el.value);
+        const addonRate = checked
+            .filter((v) => v !== 'gift')
+            .map((v) => addOns.find((a) => a.id === v).rate)
             .reduce((x, y) => x + y, 0);
+        const giftOn = gift && checked.includes('gift');
         const methodRate = method ? method.rate : 0;
         const discount = u.price * (methodRate + addonRate);
         const afterDiscount = u.price - discount;
-        const finalPrice = afterDiscount - gift;
+        const giftAmount = giftOn ? gift : 0;
+        const finalPrice = afterDiscount - giftAmount;
 
         summary.innerHTML = `
             <table>
                 <tr><th>Tổng chiết khấu đã chọn (${pct(methodRate + addonRate)})</th><td>${fmtBillion(discount)}</td></tr>
                 <tr><th>Giá sau chiết khấu</th><td>${fmtBillion(afterDiscount)}</td></tr>
-                <tr><th>Quà tặng trừ thẳng vào giá</th><td>${gift ? fmtBillion(gift) : '<span class="pending">Chưa có dữ liệu</span>'}</td></tr>
+                <tr><th>Quà tặng trừ thẳng vào giá${gift ? '' : ' (chưa có dữ liệu)'}</th><td>${giftOn ? '−' + fmtBillion(giftAmount) : (gift ? 'Không chọn' : '—')}</td></tr>
                 <tr class="final"><th>Giá thanh toán dự kiến</th><td>${fmtBillion(finalPrice)}</td></tr>
             </table>
             <p class="note">Các mức chiết khấu được cộng dồn trên giá gốc. Cách tính cộng dồn chưa được xác nhận.</p>`;
