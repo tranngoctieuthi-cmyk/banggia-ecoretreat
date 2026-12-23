@@ -682,7 +682,8 @@ function showUnit(u) {
         <div class="info-grid">${infoRows}</div>
         ${priceHtml}
         <div class="contact-row">
-            <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
+            <p class="contact-line">Liên hệ ${SALES_CONTACT.name}</p>
+            <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Nhắn Zalo ngay</a>
         </div>
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
