@@ -595,6 +595,8 @@ function buildInfoCanvas(u, unitInfo) {
     return c;
 }
 
+const SALES_CONTACT = { name: 'Thư Haiku · Thi Eco', phone: '0911693736' };
+
 function showUnit(u) {
     setActiveLot(u.code);
     const pricePerM2 = Math.round(u.price / u.landArea);
@@ -633,7 +635,7 @@ function showUnit(u) {
         ...layouts.map((l) => `<figure class="m-item"><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`),
     ];
     const mediaHtml = mediaItems.length
-        ? `<div class="media-strip" aria-label="Hình ảnh và video căn">${mediaItems.join('')}</div><p class="media-count">${mediaItems.length} ảnh/video · vuốt để xem thêm</p>`
+        ? `<div class="media-wrap"><button type="button" class="m-nav m-prev" aria-label="Ảnh trước">‹</button><div class="media-strip" aria-label="Hình ảnh và video căn">${mediaItems.join('')}</div><button type="button" class="m-nav m-next" aria-label="Ảnh sau">›</button></div><p class="media-count">${mediaItems.length} ảnh/video · vuốt hoặc bấm mũi tên để xem thêm</p>`
         : '';
 
     unitInfo.classList.toggle('has-bg', Boolean(u.poster));
@@ -642,6 +644,11 @@ function showUnit(u) {
         <div class="unit-info-head">
             <strong>${u.code}</strong>
             <button class="unit-info-close" aria-label="Đóng">×</button>
+        </div>
+        <div class="contact-row">
+            <span class="contact-name">${SALES_CONTACT.name}</span>
+            <a class="contact-btn call" href="tel:${SALES_CONTACT.phone}">Gọi</a>
+            <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
         </div>
         ${mediaHtml}
         <div class="info-grid">${infoRows}</div>
@@ -663,6 +670,12 @@ function showUnit(u) {
     unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
 
     const summary = unitInfo.querySelector('.summary');
+    const strip = unitInfo.querySelector('.media-strip');
+    if (strip) {
+        const step = () => strip.clientWidth;
+        unitInfo.querySelector('.m-prev').addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
+        unitInfo.querySelector('.m-next').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
+    }
     const copyMsg = unitInfo.querySelector('.copy-msg');
     const flash = (t) => { copyMsg.textContent = t; setTimeout(() => { copyMsg.textContent = ''; }, 2500); };
 
