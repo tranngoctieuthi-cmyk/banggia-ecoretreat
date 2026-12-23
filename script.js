@@ -395,26 +395,28 @@ function showUnit(u) {
     recalc();
 }
 
-function renderUnitList() {
+function renderUnitList(zoneUnits) {
     const list = document.getElementById('unitList');
-    list.innerHTML = units.map((u, i) =>
+    list.innerHTML = zoneUnits.length ? zoneUnits.map((u, i) =>
         `<button class="unit-row" data-i="${i}"><span class="ur-code">${u.code}</span><span class="ur-type">${u.type}</span><span class="ur-price">${fmtBillion(u.price)}</span></button>`
-    ).join('');
+    ).join('') : '<p class="note">Khu này chưa có căn trong giỏ hàng.</p>';
     list.querySelectorAll('.unit-row').forEach((btn) => {
-        btn.addEventListener('click', () => showUnit(units[Number(btn.dataset.i)]));
+        btn.addEventListener('click', () => showUnit(zoneUnits[Number(btn.dataset.i)]));
     });
 }
 
-function renderUnits() {
+function renderUnits(zone = 'rung-hong') {
     unitsLayer.innerHTML = '';
-    renderUnitList();
+    unitInfo.hidden = true;
+    const zoneUnits = units.filter((u) => (u.zone || 'rung-hong') === zone);
+    renderUnitList(zoneUnits);
 
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('class', 'lot-svg');
     svg.setAttribute('viewBox', '0 0 100 100');
     svg.setAttribute('preserveAspectRatio', 'none');
-    units.forEach((u) => {
+    zoneUnits.forEach((u) => {
         if (!u.poly) return;
         const poly = document.createElementNS(NS, 'polygon');
         poly.setAttribute('points', u.poly.map((pt) => pt.join(',')).join(' '));
@@ -425,7 +427,7 @@ function renderUnits() {
     });
     unitsLayer.appendChild(svg);
 
-    units.forEach((u) => {
+    zoneUnits.forEach((u) => {
         const cx = u.poly ? u.poly.reduce((a, pt) => a + pt[0], 0) / u.poly.length : u.x;
         const cy = u.poly ? u.poly.reduce((a, pt) => a + pt[1], 0) / u.poly.length : u.y;
         const el = document.createElement('div');
@@ -455,6 +457,7 @@ document.querySelectorAll('.zone-btn').forEach((btn) => {
         img.onload = fitToViewer;
         img.src = plan.src;
         minimapImg.src = plan.src;
+        renderUnits(btn.dataset.zone);
     });
 });
 
