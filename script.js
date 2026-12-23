@@ -519,10 +519,9 @@ function renderTimeline(lines) {
 }
 
 function panelRows(unitInfo) {
-    return [...unitInfo.querySelectorAll(':scope > table tr')].map((tr) => {
-        const th = tr.querySelector('th'); const td = tr.querySelector('td');
-        return th && td ? [th.innerText.trim(), td.innerText.trim()] : null;
-    }).filter(Boolean);
+    return [...unitInfo.querySelectorAll('.info-tile')].map((t) => [
+        t.querySelector('.it-k').innerText.trim(), t.querySelector('.it-v').innerText.trim(),
+    ]);
 }
 
 function selectedInfo(unitInfo) {
@@ -614,7 +613,7 @@ function showUnit(u) {
         ['Chiều cao tầng 1', u.floor1Height],
         ['Đơn giá đất / m²', fmtVnd(pricePerM2)],
         ['Giá bán gốc (gồm VAT, KPBT)', `${fmtBillion(u.price)} (${fmtVnd(u.price)})`],
-    ].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+    ].map(([k, v]) => `<div class="info-tile"><span class="it-k">${k}</span><strong class="it-v">${v}</strong></div>`).join('');
 
     const methodsHtml = methods.map((m) =>
         `<label class="opt"><input type="radio" name="pay" value="${m.id}"> ${m.label}</label>`
@@ -641,7 +640,7 @@ function showUnit(u) {
             <strong>${u.code}</strong>
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
-        <table>${infoRows}</table>
+        <div class="info-grid">${infoRows}</div>
         ${u.poster ? `<img class="policy-poster" src="${u.poster}" alt="Poster căn ${u.code}" loading="lazy">` : ''}
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
