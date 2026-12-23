@@ -661,7 +661,7 @@ function showUnit(u) {
         ...layouts.map((l) => `<figure class="m-item"><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`),
     ];
     const mediaHtml = mediaItems.length
-        ? `<div class="media-wrap"><button type="button" class="m-nav m-prev" aria-label="Ảnh trước">‹</button><div class="media-strip" aria-label="Hình ảnh và video căn">${mediaItems.join('')}</div><button type="button" class="m-nav m-next" aria-label="Ảnh sau">›</button></div><p class="media-count">${mediaItems.length} ảnh/video · vuốt hoặc bấm mũi tên để xem thêm</p>`
+        ? `<div class="media-wrap"><button type="button" class="m-nav m-prev" aria-label="Ảnh trước">‹</button><div class="media-strip" aria-label="Hình ảnh và video căn">${mediaItems.join('')}</div><button type="button" class="m-nav m-next" aria-label="Ảnh sau">›</button></div>`
         : '';
 
     const finalOf = (m) => (u.officialFinal && u.officialFinal[m.id] != null) ? u.officialFinal[m.id] : u.price * (1 - m.rate);
@@ -678,14 +678,14 @@ function showUnit(u) {
             <strong>${u.code}</strong>
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
-        <div class="contact-row">
-            <span class="contact-name">${SALES_CONTACT.name}</span>
-            <a class="contact-btn call" href="tel:${SALES_CONTACT.phone}">Gọi</a>
-            <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
-        </div>
         ${mediaHtml}
         <div class="info-grid">${infoRows}</div>
         ${priceHtml}
+        <div class="contact-row">
+            <span class="contact-name">Liên hệ ${SALES_CONTACT.name}</span>
+            <a class="contact-btn call" href="tel:${SALES_CONTACT.phone}">Liên hệ admin</a>
+            <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
+        </div>
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
