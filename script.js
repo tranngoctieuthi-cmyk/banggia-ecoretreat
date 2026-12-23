@@ -684,6 +684,14 @@ function showUnit(u) {
         <div class="contact-row">
             <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
             <button type="button" class="contact-btn lock">Lock căn</button>
+            <form class="lock-form" hidden>
+                <input name="cname" placeholder="Họ tên khách hàng" required autocomplete="off">
+                <input name="cphone" type="tel" placeholder="Số điện thoại" required autocomplete="off">
+                <div class="lock-form-btns">
+                    <button type="button" class="lock-cancel">Hủy</button>
+                    <button type="submit" class="contact-btn send">Gửi thông báo về Gmail</button>
+                </div>
+            </form>
             <p class="lock-msg" aria-live="polite"></p>
         </div>
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
@@ -709,12 +717,28 @@ function showUnit(u) {
         unitInfo.querySelector('.m-next').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
     }
     unitInfo.querySelector('.quote-sheet-btn').addEventListener('click', () => openQuoteSheet(u));
-    unitInfo.querySelector('.lock').addEventListener('click', async () => {
-        const msg = `Lock căn ${u.code}`;
-        const note = unitInfo.querySelector('.lock-msg');
-        try { await navigator.clipboard.writeText(msg); note.textContent = `Đã sao chép "${msg}". Dán vào Zalo để gửi.`; }
-        catch (e) { note.textContent = `Hãy gửi Zalo nội dung: "${msg}"`; }
-        window.open(`https://zalo.me/${SALES_CONTACT.phone}`, '_blank', 'noopener');
+    const lockForm = unitInfo.querySelector('.lock-form');
+    const lockMsg = unitInfo.querySelector('.lock-msg');
+    unitInfo.querySelector('.lock').addEventListener('click', () => {
+        lockForm.hidden = !lockForm.hidden;
+        lockMsg.textContent = '';
+        if (!lockForm.hidden) lockForm.cname.focus();
+    });
+    unitInfo.querySelector('.lock-cancel').addEventListener('click', () => { lockForm.hidden = true; });
+    lockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = lockForm.cname.value.trim();
+        const phone = lockForm.cphone.value.trim();
+        if (!name || !phone) return;
+        const log = JSON.parse(localStorage.getItem('lockLog') || '[]');
+        log.push({ code: u.code, name, phone, at: new Date().toISOString() });
+        localStorage.setItem('lockLog', JSON.stringify(log));
+        const subject = `Lock căn ${u.code} - ${name}`;
+        const body = `Lock căn: ${u.code}\nKhách hàng: ${name}\nSố điện thoại: ${phone}\nNgày: ${new Date().toLocaleDateString('vi-VN')}`;
+        lockMsg.textContent = 'Đang mở Gmail để gửi thông báo...';
+        window.location.href = `mailto:thiecolongan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        lockForm.hidden = true;
+        lockForm.reset();
     });
     const copyMsg = unitInfo.querySelector('.copy-msg');
     const flash = (t) => { copyMsg.textContent = t; setTimeout(() => { copyMsg.textContent = ''; }, 2500); };
