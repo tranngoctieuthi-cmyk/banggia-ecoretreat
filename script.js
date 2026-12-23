@@ -620,6 +620,8 @@ function showUnit(u) {
            ${layouts.length ? `<h4>Mặt bằng các tầng</h4><div class="type-gallery">${layouts.map((l) => `<figure><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`).join('')}</div>` : ''}`
         : '';
 
+    unitInfo.classList.toggle('has-bg', Boolean(u.poster));
+    unitInfo.style.setProperty('--unit-bg', u.poster ? `url("${u.poster}")` : 'none');
     unitInfo.innerHTML = `
         <div class="unit-info-head">
             <strong>${u.code}</strong>
