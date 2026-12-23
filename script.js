@@ -221,6 +221,42 @@ Object.assign(units.find((u) => u.code === 'B-15A'), {
 const viewer = document.getElementById('viewer');
 const stage = document.getElementById('stage');
 const img = document.getElementById('planImg');
+units.push({
+    code: 'TN5-03', zone: 'rung-phuong', x: 34.1, y: 13.7, status: 'available', poly: [[33.4, 12.7], [34.8, 12.7], [34.8, 14.7], [33.4, 14.7]],
+    type: 'Nhà phố Đại Lô (7.2x20)', floors: '3 tầng + tum', orientation: 'Đông Nam',
+    landArea: 144, buildArea: 'Chưa có dữ liệu', floorArea: 285, price: 14600000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'TN5-15A', zone: 'rung-phuong', x: 34.1, y: 23.1, status: 'available', poly: [[33.4, 22.1], [34.8, 22.1], [34.8, 24.1], [33.4, 24.1]],
+    type: 'Nhà phố Đại Lô (7.2x20)', floors: '3 tầng + tum', orientation: 'Đông Nam',
+    landArea: 144, buildArea: 'Chưa có dữ liệu', floorArea: 287, price: 14400000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'QT-157', zone: 'rung-phuong', x: 35.7, y: 45.0, status: 'available', poly: [[35.0, 44.0], [36.4, 44.0], [36.4, 46.0], [35.0, 46.0]],
+    type: 'Nhà phố Đại Lô (7.2x20)', floors: '3 tầng + tum', orientation: 'Đông Bắc',
+    landArea: 144, buildArea: 'Chưa có dữ liệu', floorArea: 280, price: 14200000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'B-20', zone: 'retreat-forest', x: 58.1, y: 40.6, status: 'available', poly: [[57.4, 39.6], [58.8, 39.6], [58.8, 41.6], [57.4, 41.6]],
+    type: 'Villa Rừng ĐB Đơn lập hầm', floors: 'Chưa có dữ liệu', orientation: 'Tây Bắc',
+    landArea: 439, buildArea: 174, floorArea: 565.7, price: 42100000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'B1-21', zone: 'retreat-forest', x: 61.8, y: 46.2, status: 'available', poly: [[61.1, 45.2], [62.5, 45.2], [62.5, 47.2], [61.1, 47.2]],
+    type: 'Dinh thự Rừng - Rẻ Quạt', floors: 'Chưa có dữ liệu', orientation: 'Đông Bắc',
+    landArea: 576.5, buildArea: 178, floorArea: 582, price: 62300000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'B10-30', zone: 'retreat-forest', x: 38.6, y: 37.3, status: 'available', poly: [[37.9, 36.3], [39.3, 36.3], [39.3, 38.3], [37.9, 38.3]],
+    type: 'Dinh thự Rừng - Rẻ Quạt', floors: 'Chưa có dữ liệu', orientation: 'Đông Bắc',
+    landArea: 576.5, buildArea: 178, floorArea: 582, price: 50300000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
 const unitsLayer = document.getElementById('unitsLayer');
 
 const MAX_SCALE = 6;
