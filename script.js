@@ -682,8 +682,9 @@ function showUnit(u) {
         <div class="info-grid">${infoRows}</div>
         ${priceHtml}
         <div class="contact-row">
-            <a class="contact-btn call" href="tel:${SALES_CONTACT.phone}">Gọi</a>
             <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
+            <button type="button" class="contact-btn lock">Lock căn</button>
+            <p class="lock-msg" aria-live="polite"></p>
         </div>
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
@@ -708,6 +709,13 @@ function showUnit(u) {
         unitInfo.querySelector('.m-next').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
     }
     unitInfo.querySelector('.quote-sheet-btn').addEventListener('click', () => openQuoteSheet(u));
+    unitInfo.querySelector('.lock').addEventListener('click', async () => {
+        const msg = `Lock căn ${u.code}`;
+        const note = unitInfo.querySelector('.lock-msg');
+        try { await navigator.clipboard.writeText(msg); note.textContent = `Đã sao chép "${msg}". Dán vào Zalo để gửi.`; }
+        catch (e) { note.textContent = `Hãy gửi Zalo nội dung: "${msg}"`; }
+        window.open(`https://zalo.me/${SALES_CONTACT.phone}`, '_blank', 'noopener');
+    });
     const copyMsg = unitInfo.querySelector('.copy-msg');
     const flash = (t) => { copyMsg.textContent = t; setTimeout(() => { copyMsg.textContent = ''; }, 2500); };
 
