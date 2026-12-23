@@ -293,6 +293,9 @@ units.push({
     landArea: 232, buildArea: '104', floorArea: 367, price: 22100000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
+Object.assign(units.find((u) => u.code === 'HP7-31'), { phoiCanh: [{ src: 'images/rp-phoi-canh-1.jpg', label: 'Phối cảnh Vườn cộng đồng · Hoa Phượng 7' }] });
+Object.assign(units.find((u) => u.code === 'QT-157'), { phoiCanh: [{ src: 'images/rp-phoi-canh-3.jpg', label: 'Phối cảnh Quảng Trường 1' }] });
+
 const unitsLayer = document.getElementById('unitsLayer');
 
 const MAX_SCALE = 6;
@@ -728,6 +731,7 @@ function showUnit(u) {
     const videos = [...[u.video || []].flat(), typeVideos[u.type]].filter(Boolean);
     const mediaItems = [
         ...(u.poster ? [`<figure class="m-item"><img src="${u.poster}" alt="Poster căn ${u.code}" loading="lazy"></figure>`] : []),
+        ...(u.phoiCanh || []).map((p) => `<figure class="m-item"><img src="${p.src}" alt="${p.label}" loading="lazy"><figcaption>${p.label}</figcaption></figure>`),
         ...videos.map((v) => `<video class="m-item" src="${v}" controls playsinline preload="metadata"></video>`),
         ...typeImgs.map((src) => `<figure class="m-item"><img src="${src}" alt="${u.type}" loading="lazy"></figure>`),
         ...layouts.map((l) => `<figure class="m-item"><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`),
