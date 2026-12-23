@@ -683,13 +683,13 @@ function showUnit(u) {
         ${priceHtml}
         <div class="contact-row">
             <a class="contact-btn zalo" href="https://zalo.me/${SALES_CONTACT.phone}" target="_blank" rel="noopener">Zalo</a>
-            <button type="button" class="contact-btn lock">Lock căn</button>
+            <button type="button" class="contact-btn lock">Login</button>
             <form class="lock-form" hidden>
                 <input name="cname" placeholder="Họ tên khách hàng" required autocomplete="off">
                 <input name="cphone" type="tel" placeholder="Số điện thoại" required autocomplete="off">
                 <div class="lock-form-btns">
                     <button type="button" class="lock-cancel">Hủy</button>
-                    <button type="submit" class="contact-btn send">Gửi thông báo về Gmail</button>
+                    <button type="submit" class="contact-btn send">Xác nhận</button>
                 </div>
             </form>
             <p class="lock-msg" aria-live="polite"></p>
@@ -731,11 +731,14 @@ function showUnit(u) {
         const phone = lockForm.cphone.value.trim();
         if (!name || !phone) return;
         const log = JSON.parse(localStorage.getItem('lockLog') || '[]');
-        log.push({ code: u.code, name, phone, at: new Date().toISOString() });
+        const now = new Date();
+        const expires = new Date(now.getTime() + 12 * 60 * 60 * 1000);
+        const expText = expires.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+        log.push({ code: u.code, name, phone, at: now.toISOString(), expires: expires.toISOString() });
         localStorage.setItem('lockLog', JSON.stringify(log));
         const subject = `Lock căn ${u.code} - ${name}`;
-        const body = `Lock căn: ${u.code}\nKhách hàng: ${name}\nSố điện thoại: ${phone}\nNgày: ${new Date().toLocaleDateString('vi-VN')}`;
-        lockMsg.textContent = 'Đang mở Gmail để gửi thông báo...';
+        const body = `Lock căn: ${u.code}\nKhách hàng: ${name}\nSố điện thoại: ${phone}\nGiữ căn đến: ${expText}`;
+        lockMsg.textContent = `Đăng nhập thành công. Căn ${u.code} được giữ cho ${name} đến ${expText} (12 giờ).`;
         window.location.href = `mailto:thiecolongan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         lockForm.hidden = true;
         lockForm.reset();
