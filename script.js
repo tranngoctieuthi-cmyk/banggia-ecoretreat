@@ -86,6 +86,74 @@ const units = [
         frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
     },
 ];
+// Phiếu tính giá B8-52 (Retreat Forest)
+Object.assign(units.find((u) => u.code === 'B8-52'), {
+    gift: 200000000,
+    methods: [
+        { id: 'chuan', label: 'Thanh toán theo tiến độ chuẩn (0%)', rate: 0, schedule: '' },
+        { id: 'htls', label: 'Vay NH có HTLS (0%)', rate: 0, schedule: '' },
+        { id: 'tts95', label: 'Thanh toán sớm 95% (12%)', rate: 0.12, schedule: '' },
+        { id: 'tts70', label: 'Thanh toán sớm 70% (9%)', rate: 0.09, schedule: '' },
+    ],
+    officialFinal: { chuan: 15865962426, htls: 15865962426, tts95: 13939841878, tts70: 14421372015 },
+    schedules: {
+        chuan: [
+            'Cọc 500 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1.109 tỷ',
+            'Ký HĐMB dự kiến: 01/10/2026 (10%)',
+            '10% mỗi đợt, không muộn hơn 20/10/2026, 20/01/2027, 20/04/2027, 20/07/2027: 1,579 tỷ mỗi đợt',
+            '45% khi bàn giao, dự kiến 01/12/2027: 7,243 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 726 triệu',
+        ],
+        htls: [
+            'Cọc 200 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1,409 tỷ',
+            'Ký HĐMB dự kiến: 10/2026 (10%)',
+            'Ngân hàng giải ngân 40% trong 30 ngày từ ký HĐMB: 6,317 tỷ',
+            '15% khi bàn giao, dự kiến 01/12/2027: 2,505 tỷ',
+            'Ngân hàng giải ngân 30% khi bàn giao: 4,738 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 726 triệu',
+        ],
+        tts95: [
+            'Cọc 500 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1,109 tỷ',
+            'Ký HĐMB dự kiến: 10/2026 (10%)',
+            '85% không muộn hơn ngày theo thông báo (chưa có ngày cụ thể): 13,488 tỷ',
+            'Phí bảo trì 72,6 triệu khi bàn giao (12/2027)',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 726 triệu',
+        ],
+        tts70: [
+            'Cọc 500 triệu: 11/07/2026',
+            '10% trong 7 ngày kể từ ký VBTT (18/07/2026): 1,109 tỷ',
+            'Ký HĐMB dự kiến: 10/2026 (10%)',
+            '60% không muộn hơn ngày theo thông báo (chưa có ngày cụ thể): 9,476 tỷ',
+            '25% khi bàn giao, dự kiến 12/2027: 4,084 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 726 triệu',
+        ],
+    },
+});
+
+// R5 (Retreat Forest): có trong phiếu tính giá, chưa có vị trí trên mặt bằng
+units.push({
+    code: 'R5', zone: 'retreat-forest', status: 'available',
+    type: 'Chưa có dữ liệu', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
+    landArea: 196.3, buildArea: 'Chưa có dữ liệu', floorArea: 'Chưa có dữ liệu', price: 17859134097,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+    gift: 0,
+    methods: [{ id: 'chuan', label: 'Thanh toán theo tiến độ chuẩn (0%)', rate: 0, schedule: '' }],
+    officialFinal: { chuan: 17859134097 },
+    schedules: {
+        chuan: [
+            'Cọc 500 triệu: 12/09/2026',
+            '10% trong 7 ngày kể từ ký VBTT (16/12/2026): 1,278 tỷ',
+            'Ký HĐMB dự kiến: 16/12/2026 (10%)',
+            '10% mỗi đợt, không muộn hơn 20/10/2026, 20/01/2027, 20/04/2027, 20/07/2027: 1,778 tỷ mỗi đợt',
+            '45% khi bàn giao, dự kiến 12/2027: 8,154 tỷ',
+            '5% khi nhận Giấy chứng nhận quyền sở hữu: 816 triệu',
+        ],
+    },
+});
+
 // Phiếu tính giá B-15A (Retreat Forest): phương án thanh toán, giá cuối theo phiếu, lịch thanh toán, quà tặng.
 Object.assign(units.find((u) => u.code === 'B-15A'), {
     gift: 200000000,
@@ -319,6 +387,7 @@ function fmtBillion(n) {
 }
 
 function fmtM2(n) {
+    if (typeof n !== 'number') return n;
     return n.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' m²';
 }
 
@@ -372,6 +441,7 @@ function showUnit(u) {
     const pricePerM2 = Math.round(u.price / u.landArea);
     const gift = u.gift !== undefined ? u.gift : (giftByType[u.type] || 0);
     const methods = u.methods || paymentMethods;
+    const hasDiscount = Boolean(u.officialFinal) || (u.zone || 'rung-hong') === 'rung-hong';
     const addonsList = u.addOns || addOns;
     const infoRows = [
         ['Loại sản phẩm', u.type],
@@ -404,23 +474,18 @@ function showUnit(u) {
            ${layouts.length ? `<h4>Mặt bằng các tầng</h4><div class="type-gallery">${layouts.map((l) => `<figure><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`).join('')}</div>` : ''}`
         : '';
 
-    const policy = u.policy
-        ? `<h4>Chính sách bán hàng</h4><ul>${u.policy.map((t) => `<li>${t}</li>`).join('')}</ul>`
-        : '<p class="note">Chính sách riêng cho căn này chưa có trong dữ liệu.</p>';
-
     unitInfo.innerHTML = `
         <div class="unit-info-head">
             <strong>${u.code}</strong>
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
         <table>${infoRows}</table>
-        ${u.policy ? `<h4>Chọn chiết khấu</h4>
+        ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
         <div class="summary"></div>
         <div class="schedule"></div>` : '<p class="note">Chiết khấu và chính sách bán hàng của khu này chưa có dữ liệu.</p>'}
         ${gallery}
-        ${policy}
     `;
     unitInfo.hidden = false;
     unitInfo.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -459,7 +524,7 @@ function showUnit(u) {
             : '<p class="note">Chọn phương thức thanh toán để xem lịch thanh toán.</p>';
     }
 
-    if (u.policy) {
+    if (hasDiscount) {
         unitInfo.querySelectorAll('input').forEach((el) => el.addEventListener('change', recalc));
         recalc();
     }
@@ -497,7 +562,7 @@ function renderUnits(zone = 'rung-hong') {
     });
     unitsLayer.appendChild(svg);
 
-    zoneUnits.forEach((u) => {
+    zoneUnits.filter((u) => u.poly || u.x !== undefined).forEach((u) => {
         const cx = u.poly ? u.poly.reduce((a, pt) => a + pt[0], 0) / u.poly.length : u.x;
         const cy = u.poly ? u.poly.reduce((a, pt) => a + pt[1], 0) / u.poly.length : u.y;
         const el = document.createElement('div');
