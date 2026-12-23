@@ -73,6 +73,18 @@ const units = [
         frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
+    {
+        code: 'B-15A', zone: 'retreat-forest', x: 60.54, y: 35.25, status: 'available', poly: [[60.46, 36.24], [60.64, 36.1], [60.88, 35.88], [60.93, 35.6], [60.42, 33.63], [59.91, 34.06]],
+        type: 'Villa Rừng - SL', floors: 'Chưa có dữ liệu', orientation: 'Đông Nam',
+        landArea: 209.3, buildArea: 119.3, floorArea: 273.4, price: 17521270728,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+    },
+    {
+        code: 'B8-52', zone: 'retreat-forest', x: 61.03, y: 20.07, status: 'available', poly: [[60.91, 21.09], [61.47, 20.88], [61.2, 18.54], [60.64, 18.75], [60.91, 21.09]],
+        type: 'Villa Rừng - SL', floors: 'Chưa có dữ liệu', orientation: 'Đông Nam',
+        landArea: 209.0, buildArea: 119.3, floorArea: 265.7, price: 16167620741,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+    },
 ];
 
 const viewer = document.getElementById('viewer');
@@ -347,11 +359,11 @@ function showUnit(u) {
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
         <table>${infoRows}</table>
-        <h4>Chọn chiết khấu</h4>
+        ${u.policy ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
         <div class="summary"></div>
-        <div class="schedule"></div>
+        <div class="schedule"></div>` : '<p class="note">Chiết khấu và chính sách bán hàng của khu này chưa có dữ liệu.</p>'}
         ${gallery}
         ${policy}
     `;
@@ -391,8 +403,10 @@ function showUnit(u) {
             : '<p class="note">Chọn phương thức thanh toán để xem lịch thanh toán.</p>';
     }
 
-    unitInfo.querySelectorAll('input').forEach((el) => el.addEventListener('change', recalc));
-    recalc();
+    if (u.policy) {
+        unitInfo.querySelectorAll('input').forEach((el) => el.addEventListener('change', recalc));
+        recalc();
+    }
 }
 
 function renderUnitList(zoneUnits) {
