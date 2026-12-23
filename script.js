@@ -146,6 +146,22 @@ function renderUnits() {
     });
 }
 
+const zonePlans = {
+    'rung-hong': { src: 'plans/rung-hong.jpg', alt: 'Mặt bằng Rừng Hồng' },
+    'retreat-forest': { src: 'plans/retreat-forest.jpg', alt: 'Mặt bằng Retreat Forest' },
+};
+
+document.querySelectorAll('.zone-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const plan = zonePlans[btn.dataset.zone];
+        if (!plan) return;
+        document.querySelectorAll('.zone-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        img.alt = plan.alt;
+        img.onload = fitToViewer;
+        img.src = plan.src;
+    });
+});
+
 function init() {
     if (img.complete) fitToViewer();
     else img.addEventListener('load', fitToViewer);
