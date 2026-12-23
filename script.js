@@ -34,8 +34,9 @@ const units = [
     {
         code: 'TN-42', poly: [[45.82, 37.94], [46.83, 37.93], [46.84, 40.75], [45.86, 40.76]], x: 46.0, y: 39.8, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
-        landArea: 144.0, buildArea: 107.45, floorArea: 303.58, price: 13760385530,
+        landArea: 144.0, buildArea: 107.5, floorArea: 303.6, price: 13700000000,
         frontage: '7,2 m', floor1Height: '4,1 m',
+        poster: 'images/unit-tn-42.jpg',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
