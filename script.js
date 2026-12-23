@@ -638,6 +638,13 @@ function showUnit(u) {
         ? `<div class="media-wrap"><button type="button" class="m-nav m-prev" aria-label="Ảnh trước">‹</button><div class="media-strip" aria-label="Hình ảnh và video căn">${mediaItems.join('')}</div><button type="button" class="m-nav m-next" aria-label="Ảnh sau">›</button></div><p class="media-count">${mediaItems.length} ảnh/video · vuốt hoặc bấm mũi tên để xem thêm</p>`
         : '';
 
+    const finalOf = (m) => (u.officialFinal && u.officialFinal[m.id] != null) ? u.officialFinal[m.id] : u.price * (1 - m.rate);
+    const priceLines = [
+        ['Giá gốc (gồm VAT, KPBT)', fmtBillion(u.price)],
+        ...methods.map((m) => [m.label, fmtBillion(finalOf(m))]),
+        ...(u.floorArea ? [['Đơn giá sàn XD', `${(u.price / u.floorArea / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²`]] : []),
+    ];
+    const priceHtml = `<div class="price-list"><h4>Giá tạm tính</h4>${priceLines.map(([k, v]) => `<div class="pl-row"><span>${k}</span><strong>${v}</strong></div>`).join('')}<p class="pl-note">Ghi chú: gồm VAT, KPBT. Giá chỉ mang tính tạm tính, theo phương án chọn bên dưới.</p></div>`;
     unitInfo.classList.toggle('has-bg', Boolean(u.poster));
     unitInfo.style.setProperty('--unit-bg', u.poster ? `url("${u.poster}")` : 'none');
     unitInfo.innerHTML = `
@@ -652,6 +659,7 @@ function showUnit(u) {
         </div>
         ${mediaHtml}
         <div class="info-grid">${infoRows}</div>
+        ${priceHtml}
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
