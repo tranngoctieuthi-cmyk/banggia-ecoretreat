@@ -269,3 +269,8 @@ body {
 }
 .unit.lot-label .lc { font-weight: 700; }
 .unit.lot-label .lp { font-weight: 700; color: #ffe082; font-size: 8px; }
+
+/* Default: pin only, no text. Active lot shows code and price. */
+.unit.lot-label:not(.active) { background: transparent; border: none; box-shadow: none; padding: 0; }
+.unit.lot-label:not(.active) .lc, .unit.lot-label:not(.active) .lp { display: none; }
+.lot-poly.active { fill: rgba(233, 30, 99, 0.35); stroke: #c2185b; }

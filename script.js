@@ -296,7 +296,14 @@ function pct(r) {
     return (r * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + '%';
 }
 
+function setActiveLot(code) {
+    document.querySelectorAll('.lot-label, .lot-poly').forEach((el) => {
+        el.classList.toggle('active', el.dataset.code === code);
+    });
+}
+
 function showUnit(u) {
+    setActiveLot(u.code);
     const pricePerM2 = Math.round(u.price / u.landArea);
     const gift = giftByType[u.type] || 0;
     const infoRows = [
@@ -412,6 +419,7 @@ function renderUnits() {
         const poly = document.createElementNS(NS, 'polygon');
         poly.setAttribute('points', u.poly.map((pt) => pt.join(',')).join(' '));
         poly.setAttribute('class', `lot-poly ${u.status || 'available'}`);
+        poly.dataset.code = u.code;
         poly.addEventListener('click', (e) => { e.stopPropagation(); showUnit(u); });
         svg.appendChild(poly);
     });
@@ -422,6 +430,7 @@ function renderUnits() {
         const cy = u.poly ? u.poly.reduce((a, pt) => a + pt[1], 0) / u.poly.length : u.y;
         const el = document.createElement('div');
         el.className = `unit lot-label ${u.status || 'available'}`;
+        el.dataset.code = u.code;
         el.style.left = `${cx}%`;
         el.style.top = `${cy}%`;
         el.innerHTML = `<span class="lpin"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#c2185b"/></svg></span><span class="lc">${u.code}</span><span class="lp">${fmtBillion(u.price)}</span>`;
