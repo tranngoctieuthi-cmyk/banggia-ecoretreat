@@ -466,26 +466,26 @@ function rhScheduleLines(id, F) {
     const amt = (p) => fmtBillion(F * p);
     const plans = {
         ttc: [
-            'Đặt cọc 200 triệu và ký TTĐC (trong tháng 12/2026)',
-            `10% trong 7 ngày từ ký HĐMB: ${amt(0.10)}`,
-            `10% mỗi đợt, 5 đợt cách 3 tháng (20/03/2027 đến 20/03/2028): ${amt(0.10)} mỗi đợt`,
-            `5% mỗi đợt, 2 đợt (20/06/2028 và 20/09/2028): ${amt(0.05)} mỗi đợt`,
-            `25% khi bàn giao (dự kiến 12/2028): ${amt(0.25)}`,
-            `5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`,
+            'Cột mốc 1 – Đặt cọc và ký TTĐC (tháng 12/2026): 200 triệu',
+            `Cột mốc 2 – 10% trong 7 ngày từ ký HĐMB: ${amt(0.10)}`,
+            `Cột mốc 3 – 10% mỗi đợt, 5 đợt cách 3 tháng (20/03/2027, 20/06/2027, 20/09/2027, 20/12/2027, 20/03/2028): ${amt(0.10)} mỗi đợt`,
+            `Cột mốc 4 – 5% mỗi đợt, 2 đợt (20/06/2028 và 20/09/2028): ${amt(0.05)} mỗi đợt`,
+            `Cột mốc 5 – 25% khi bàn giao (dự kiến 12/2028): ${amt(0.25)}`,
+            `Cột mốc 6 – 5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`,
         ],
         htls: [
-            `Thanh toán 10% khi ký HĐMB: ${amt(0.10)}`,
-            `Ngân hàng giải ngân 40%: ${amt(0.40)}`,
-            `Thanh toán 15% khi nhận bàn giao (dự kiến 12/2028): ${amt(0.15)}`,
-            `Ngân hàng giải ngân 30%: ${amt(0.30)}`,
+            `Cột mốc 1 – Thanh toán 10% khi ký HĐMB: ${amt(0.10)}`,
+            `Cột mốc 2 – Ngân hàng giải ngân 40%: ${amt(0.40)}`,
+            `Cột mốc 3 – Thanh toán 15% khi nhận bàn giao (dự kiến 12/2028): ${amt(0.15)}`,
+            `Cột mốc 4 – Ngân hàng giải ngân 30%: ${amt(0.30)}`,
             'Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029',
         ],
         tts95: [
-            `Thanh toán 95% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.95)}`,
-            `5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`,
+            `Cột mốc 1 – Thanh toán 95% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.95)}`,
+            'Phần còn lại theo hợp đồng mua bán',
         ],
         tts70: [
-            `Thanh toán 70% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.70)}`,
+            `Cột mốc 1 – Thanh toán 70% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.70)}`,
             'Phần còn lại theo hợp đồng mua bán',
         ],
     };
@@ -614,9 +614,6 @@ function showUnit(u) {
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
         <table>${infoRows}</table>
-        <h4>${(zonePolicy[u.zone || 'rung-hong'] || zonePolicy['rung-hong']).title}</h4>
-        <ul class="policy-list">${(zonePolicy[u.zone || 'rung-hong'] || zonePolicy['rung-hong']).items.map((t) => `<li>${t}</li>`).join('')}</ul>
-        <img class="policy-poster" src="${(zonePolicy[u.zone || 'rung-hong'] || zonePolicy['rung-hong']).poster}" alt="Poster chính sách bán hàng" loading="lazy">
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
