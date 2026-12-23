@@ -69,7 +69,7 @@ const units = [
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
-        code: 'HH6-09A', status: 'available',
+        code: 'HH6-09A', x: 29.21, y: 38.22, status: 'available', poly: [[28.12, 37.42], [30.93, 38.2], [30.32, 39.02], [27.47, 38.24]],
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
         landArea: 144, buildArea: 104.5, floorArea: 298.2, price: 12100000000,
         frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
