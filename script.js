@@ -717,6 +717,21 @@ function showUnit(u) {
         unitInfo.querySelector('.m-next').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
     }
     unitInfo.querySelector('.quote-sheet-btn').addEventListener('click', () => openQuoteSheet(u));
+    function showLockSuccess(code, name, expText) {
+        const old = document.getElementById('lockSuccess');
+        if (old) old.remove();
+        const wrap = document.createElement('div');
+        wrap.id = 'lockSuccess';
+        wrap.className = 'lock-modal';
+        wrap.innerHTML = `<div class="lock-modal-card" role="dialog" aria-modal="true">
+            <div class="lock-modal-icon">✓</div>
+            <h3>Chúc mừng bạn lock căn thành công và giữ căn trong 12 giờ</h3>
+            <p>Căn ${code} được giữ cho ${name} đến ${expText}. Admin sẽ liên hệ với bạn trong thời gian sớm nhất để xác nhận và hoàn tất thủ tục.</p>
+            <button type="button" class="lock-modal-close">Đóng</button>
+        </div>`;
+        wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target.classList.contains('lock-modal-close')) wrap.remove(); });
+        document.body.appendChild(wrap);
+    }
     const lockForm = unitInfo.querySelector('.lock-form');
     const lockMsg = unitInfo.querySelector('.lock-msg');
     unitInfo.querySelector('.lock').addEventListener('click', () => {
@@ -738,7 +753,8 @@ function showUnit(u) {
         localStorage.setItem('lockLog', JSON.stringify(log));
         const subject = `Lock căn ${u.code} - ${name}`;
         const body = `Lock căn: ${u.code}\nKhách hàng: ${name}\nSố điện thoại: ${phone}\nGiữ căn đến: ${expText}`;
-        lockMsg.textContent = `Lock căn ${u.code} thành công trong 12 giờ, giữ đến ${expText}.`;
+        lockMsg.textContent = '';
+        showLockSuccess(u.code, name, expText);
         window.location.href = `mailto:thiecolongan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         lockForm.hidden = true;
         lockForm.reset();
