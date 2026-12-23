@@ -626,11 +626,14 @@ function showUnit(u) {
     const typeImgs = typeImages[u.type] || [];
     const layouts = typeLayouts[u.type] || [];
     const videos = [...[u.video || []].flat(), typeVideos[u.type]].filter(Boolean);
-    const gallery = (typeImgs.length || layouts.length || videos.length)
-        ? `<h4>Nhà mẫu</h4>
-           ${videos.map((v) => `<video class="type-video" src="${v}" controls playsinline preload="metadata"></video>`).join('')}
-           <div class="type-gallery">${typeImgs.map((src) => `<img src="${src}" alt="${u.type}" loading="lazy">`).join('')}</div>
-           ${layouts.length ? `<h4>Mặt bằng các tầng</h4><div class="type-gallery">${layouts.map((l) => `<figure><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`).join('')}</div>` : ''}`
+    const mediaItems = [
+        ...(u.poster ? [`<figure class="m-item"><img src="${u.poster}" alt="Poster căn ${u.code}" loading="lazy"></figure>`] : []),
+        ...videos.map((v) => `<video class="m-item" src="${v}" controls playsinline preload="metadata"></video>`),
+        ...typeImgs.map((src) => `<figure class="m-item"><img src="${src}" alt="${u.type}" loading="lazy"></figure>`),
+        ...layouts.map((l) => `<figure class="m-item"><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`),
+    ];
+    const mediaHtml = mediaItems.length
+        ? `<div class="media-strip" aria-label="Hình ảnh và video căn">${mediaItems.join('')}</div><p class="media-count">${mediaItems.length} ảnh/video · vuốt để xem thêm</p>`
         : '';
 
     unitInfo.classList.toggle('has-bg', Boolean(u.poster));
@@ -640,8 +643,8 @@ function showUnit(u) {
             <strong>${u.code}</strong>
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
+        ${mediaHtml}
         <div class="info-grid">${infoRows}</div>
-        ${u.poster ? `<img class="policy-poster" src="${u.poster}" alt="Poster căn ${u.code}" loading="lazy">` : ''}
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
@@ -654,7 +657,6 @@ function showUnit(u) {
             <button type="button" class="pill-btn copy-img">Sao chép ảnh</button>
             <span class="copy-msg" aria-live="polite"></span>
         </div>
-        ${gallery}
     `;
     unitInfo.hidden = false;
     unitInfo.scrollIntoView({ behavior: 'smooth', block: 'start' });
