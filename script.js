@@ -478,31 +478,35 @@ const zonePolicy = {
 
 // Lịch thanh toán Rừng Hồng, tính theo giá sau chiết khấu (F) theo đúng tỷ lệ trên poster
 function rhScheduleLines(id, F) {
-    const amt = (p) => fmtBillion(F * p);
-    const m = (t, p) => ({ t, p });
+    const row = (t, d, p, extra = {}) => ({ t, d, p, a: p != null ? F * p : (extra.a ?? null) });
     const plans = {
         ttc: [
-            m('Đặt cọc và ký TTĐC (tháng 12/2026): 200 triệu', null),
-            m(`10% trong 7 ngày từ ký HĐMB: ${amt(0.10)}`, 0.10),
-            m(`10% mỗi đợt, 5 đợt cách 3 tháng (20/03/2027 → 20/03/2028): ${amt(0.10)} mỗi đợt`, 0.50),
-            m(`5% mỗi đợt, 2 đợt (20/06/2028 và 20/09/2028): ${amt(0.05)} mỗi đợt`, 0.10),
-            m(`25% khi bàn giao (dự kiến 12/2028): ${amt(0.25)}`, 0.25),
-            m(`5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`, 0.05),
+            row('Đặt cọc và ký TTĐC', '12/2026', null, { a: 200000000 }),
+            row('Thanh toán 10% trong 7 ngày từ ký HĐMB', 'Sau ký HĐMB', 0.10),
+            row('Đợt 1 – 10%', '20/03/2027', 0.10),
+            row('Đợt 2 – 10%', '20/06/2027', 0.10),
+            row('Đợt 3 – 10%', '20/09/2027', 0.10),
+            row('Đợt 4 – 10%', '20/12/2027', 0.10),
+            row('Đợt 5 – 10%', '20/03/2028', 0.10),
+            row('Đợt 6 – 5%', '20/06/2028', 0.05),
+            row('Đợt 7 – 5%', '20/09/2028', 0.05),
+            row('Thanh toán 25% khi bàn giao', 'Dự kiến 12/2028', 0.25),
+            row('Thanh toán 5% khi nhận Giấy chứng nhận', 'Khi nhận GCN', 0.05),
         ],
         htls: [
-            m(`Thanh toán 10% khi ký HĐMB: ${amt(0.10)}`, 0.10),
-            m(`Ngân hàng giải ngân 40%: ${amt(0.40)}`, 0.40),
-            m(`Thanh toán 15% khi nhận bàn giao (dự kiến 12/2028): ${amt(0.15)}`, 0.15),
-            m(`Ngân hàng giải ngân 30%: ${amt(0.30)}`, 0.30),
-            m('Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029', null),
+            row('Thanh toán 10% khi ký HĐMB', 'Ký HĐMB', 0.10),
+            row('Ngân hàng giải ngân 40%', 'Chưa có ngày cụ thể', 0.40),
+            row('Thanh toán 15% khi nhận bàn giao', 'Dự kiến 12/2028', 0.15),
+            row('Ngân hàng giải ngân 30%', 'Chưa có ngày cụ thể', 0.30),
+            row('Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029', '31/07/2029', null),
         ],
         tts95: [
-            m(`Thanh toán 95% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.95)}`, 0.95),
-            m('Phần còn lại theo hợp đồng mua bán', null),
+            row('Thanh toán 95% trong 15 ngày từ ký HĐMB', 'Không muộn hơn 15/01/2027', 0.95),
+            row('Phần còn lại theo hợp đồng mua bán', 'Chưa có ngày cụ thể', null),
         ],
         tts70: [
-            m(`Thanh toán 70% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.70)}`, 0.70),
-            m('Phần còn lại theo hợp đồng mua bán', null),
+            row('Thanh toán 70% trong 15 ngày từ ký HĐMB', 'Không muộn hơn 15/01/2027', 0.70),
+            row('Phần còn lại theo hợp đồng mua bán', 'Chưa có ngày cụ thể', null),
         ],
     };
     return plans[id] || [];
@@ -514,6 +518,10 @@ function renderTimeline(lines) {
         <div class="tl-item">
             <span class="tl-dot">${i + 1}</span>
             <div class="tl-text">${it.t}</div>
+            <div class="tl-meta">
+                ${it.d ? `<span class="tl-date">📅 ${it.d}</span>` : ''}
+                ${it.a ? `<span class="tl-amt"><strong>${fmtBillion(it.a)}</strong> <small>(${fmtVnd(it.a)})</small></span>` : ''}
+            </div>
             ${it.p ? `<div class="tl-bar"><i style="width:${Math.min(100, it.p * 100)}%"></i></div><div class="tl-pct">${(it.p * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%</div>` : ''}
         </div>`).join('')}</div>`;
 }
