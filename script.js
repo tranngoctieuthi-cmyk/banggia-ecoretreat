@@ -180,6 +180,12 @@ function fmtM2(n) {
     return n.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' m²';
 }
 
+const giftByType = {
+    'Nhà phố Trung tâm': 150000000,
+    'Nhà phố Vườn': 50000000,
+    'Biệt thự phố': 100000000,
+};
+
 const discountOptions = [
     { label: 'Ưu đãi thành viên thân thiết', rate: 0.005 },
     { label: 'Không nhận bảo lãnh ngân hàng', rate: 0.005 },
@@ -189,10 +195,12 @@ function discountRows(u) {
     const options = discountOptions.map((d) =>
         `<tr><th>${d.label} (${(d.rate * 100).toLocaleString('vi-VN')}%)</th><td>${fmtBillion(u.price * d.rate)}</td></tr>`
     ).join('');
-    const gift = u.gift
-        ? `<tr><th>Quà tặng (trừ thẳng vào giá)</th><td>${fmtBillion(u.gift)}</td></tr>`
+    const gift = giftByType[u.type];
+    const giftRow = gift
+        ? `<tr><th>Quà tặng (trừ thẳng vào giá)</th><td>${fmtBillion(gift)}</td></tr>
+           <tr><th>Giá sau trừ quà tặng</th><td>${fmtBillion(u.price - gift)}</td></tr>`
         : '<tr><th>Quà tặng (trừ thẳng vào giá)</th><td class="pending">Chưa có dữ liệu</td></tr>';
-    return options + gift;
+    return options + giftRow;
 }
 
 function showUnit(u) {
