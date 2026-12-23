@@ -45,6 +45,34 @@ const units = [
         frontage: '7,2 m', floor1Height: '4,1 m',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
+    {
+        code: 'QT1-72', x: 89.22, y: 70.54, status: 'available', poly: [[88.66, 69.16], [89.48, 69.13], [89.5, 71.22], [89.49, 71.22], [89.49, 71.24], [88.68, 71.25]],
+        type: 'Nhà phố Vườn', floors: '3 tầng + tum', orientation: 'Tây Nam',
+        landArea: 81.0, buildArea: 64.21, floorArea: 191.02, price: 6048601348,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
+    },
+    {
+        code: 'QT1-22', x: 63.73, y: 70.42, status: 'available', poly: [[63.3, 71.45], [63.3, 69.39], [64.15, 69.4], [64.15, 71.45]],
+        type: 'Nhà phố Vườn', floors: '3 tầng + tum', orientation: 'Tây Nam',
+        landArea: 87.0, buildArea: 64.15, floorArea: 190.96, price: 6204382222,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
+    },
+    {
+        code: 'QT1-30', x: 67.78, y: 70.38, status: 'available', poly: [[67.26, 71.41], [67.23, 69.36], [68.3, 69.36], [68.31, 71.41]],
+        type: 'Nhà phố Vườn', floors: '3 tầng + tum', orientation: 'Tây Nam',
+        landArea: 108.75, buildArea: 70.38, floorArea: 209.73, price: 7311687677,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
+    },
+    {
+        code: 'QT2-19', x: 69.59, y: 72.42, status: 'available', poly: [[69.18, 73.44], [69.17, 71.39], [70.0, 71.4], [70.03, 73.45]],
+        type: 'Nhà phố Vườn', floors: '3 tầng + tum', orientation: 'Đông Bắc',
+        landArea: 87.0, buildArea: 64.15, floorArea: 190.96, price: 5683971422,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
+    },
 ];
 
 const viewer = document.getElementById('viewer');
