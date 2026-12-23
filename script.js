@@ -36,7 +36,7 @@ const units = [
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
         landArea: 144.0, buildArea: 107.5, floorArea: 303.6, price: 13700000000,
         frontage: '7,2 m', floor1Height: '4,1 m',
-        poster: 'images/unit-tn-42.jpg', video: 'videos/tn-42.mp4',
+        poster: 'images/unit-tn-42.jpg', video: ['videos/tn-42.mp4', 'videos/tn-42-2.mp4'],
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
@@ -626,7 +626,7 @@ function showUnit(u) {
 
     const typeImgs = typeImages[u.type] || [];
     const layouts = typeLayouts[u.type] || [];
-    const videos = [u.video, typeVideos[u.type]].filter(Boolean);
+    const videos = [...[u.video || []].flat(), typeVideos[u.type]].filter(Boolean);
     const gallery = (typeImgs.length || layouts.length || videos.length)
         ? `<h4>Nhà mẫu</h4>
            ${videos.map((v) => `<video class="type-video" src="${v}" controls playsinline preload="metadata"></video>`).join('')}
