@@ -1,10 +1,37 @@
 // Căn hộ: x, y là tọa độ tính bằng % chiều rộng/chiều cao ảnh mặt bằng (0–100).
 // Điền dữ liệu giỏ hàng vào đây sau khi có tọa độ từng căn.
 const units = [
-    { code: 'TN3-19A', x: 52.8, y: 42.4, status: 'available', price: '10,05 tỷ' },
-    { code: 'HH2-08', x: 40.9, y: 42.4, status: 'available', price: '12,09 tỷ' },
-    { code: 'TN-42', x: 46.0, y: 39.8, status: 'available', price: '13,76 tỷ' },
-    { code: 'HH2-16', x: 40.9, y: 47.2, status: 'available', price: '11,99 tỷ' },
+    {
+        code: 'TN3-19A', x: 52.8, y: 42.4, status: 'available',
+        type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Đông Bắc',
+        landArea: 129.6, buildArea: 103.85, floorArea: 294.25, price: 10047363913,
+        frontage: '7,2 m', floor1Height: '4,1 m',
+        policy: [
+            'HTLS + ân hạn gốc 10% | 30 tháng',
+            'TTS 95%: chiết khấu 15%',
+            'TTS 70%: chiết khấu 11%',
+            'TT chuẩn: chiết khấu 2%',
+            'Ưu đãi đặc biệt: chiết khấu 0,5% (khi thân thiết)',
+        ],
+    },
+    {
+        code: 'HH2-08', x: 40.9, y: 42.4, status: 'available',
+        type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Bắc',
+        landArea: 144.0, buildArea: 104.45, floorArea: 298.21, price: 12086594294,
+        frontage: '7,2 m', floor1Height: '4,1 m', policy: null,
+    },
+    {
+        code: 'TN-42', x: 46.0, y: 39.8, status: 'available',
+        type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
+        landArea: 144.0, buildArea: 107.45, floorArea: 303.58, price: 13760385530,
+        frontage: '7,2 m', floor1Height: '4,1 m', policy: null,
+    },
+    {
+        code: 'HH2-16', x: 40.9, y: 47.2, status: 'available',
+        type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Bắc',
+        landArea: 144.0, buildArea: 104.45, floorArea: 298.21, price: 11993074166,
+        frontage: '7,2 m', floor1Height: '4,1 m', policy: null,
+    },
 ];
 
 const viewer = document.getElementById('viewer');
@@ -84,6 +111,7 @@ const pointers = new Map();
 let pinchDist = 0;
 
 viewer.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.unit')) return;
     viewer.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
@@ -138,6 +166,50 @@ function endPointer(e) {
 viewer.addEventListener('pointerup', endPointer);
 viewer.addEventListener('pointercancel', endPointer);
 
+const unitInfo = document.getElementById('unitInfo');
+
+function fmtVnd(n) {
+    return n.toLocaleString('vi-VN') + ' đ';
+}
+
+function fmtBillion(n) {
+    return (n / 1e9).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' tỷ';
+}
+
+function fmtM2(n) {
+    return n.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' m²';
+}
+
+function showUnit(u) {
+    const pricePerM2 = Math.round(u.price / u.landArea);
+    const rows = [
+        ['Loại sản phẩm', u.type],
+        ['Số tầng', u.floors],
+        ['Hướng', u.orientation],
+        ['Diện tích đất', fmtM2(u.landArea)],
+        ['Diện tích xây dựng', fmtM2(u.buildArea)],
+        ['Tổng diện tích sàn', fmtM2(u.floorArea)],
+        ['Mặt ngang', u.frontage],
+        ['Chiều cao tầng 1', u.floor1Height],
+        ['Giá bán (gồm VAT, KPBT)', `${fmtBillion(u.price)} (${fmtVnd(u.price)})`],
+        ['Đơn giá đất / m²', fmtVnd(pricePerM2)],
+    ];
+    const table = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+    const policy = u.policy
+        ? `<h4>Chính sách bán hàng</h4><ul>${u.policy.map((t) => `<li>${t}</li>`).join('')}</ul>`
+        : '<p class="note">Chính sách và lịch thanh toán riêng cho căn này chưa có trong dữ liệu.</p>';
+    unitInfo.innerHTML = `
+        <div class="unit-info-head">
+            <strong>${u.code}</strong>
+            <button class="unit-info-close" aria-label="Đóng">×</button>
+        </div>
+        <table>${table}</table>
+        ${policy}
+    `;
+    unitInfo.hidden = false;
+    unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
+}
+
 function renderUnits() {
     unitsLayer.innerHTML = '';
     units.forEach((u) => {
@@ -146,7 +218,8 @@ function renderUnits() {
         el.style.left = `${u.x}%`;
         el.style.top = `${u.y}%`;
         el.textContent = u.code;
-        el.title = `${u.code}${u.price ? ' · ' + u.price : ''}`;
+        el.title = `${u.code} · ${fmtBillion(u.price)}`;
+        el.addEventListener('click', (e) => { e.stopPropagation(); showUnit(u); });
         unitsLayer.appendChild(el);
     });
 }
