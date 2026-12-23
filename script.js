@@ -594,7 +594,7 @@ function buildQuoteSheetHtml(u) {
             : '<p>Lịch thanh toán chưa có dữ liệu.</p>'}</div>`;
     }).join('');
     return `
-        <div class="qs-head"><div><div class="qs-brand">Eco Retreat · Titan Luxury</div><h2>Phiếu tính giá ${u.code}</h2><div class="qs-draft">BẢN TẠM TÍNH</div></div><div class="qs-date">Ngày ${today}</div></div>
+        <div class="qs-head"><div><div class="qs-brand">Eco Retreat · Titan Luxury</div><h2>Phiếu tính giá ${u.code}</h2><div class="qs-draft">BẢNG GIÁ TẠM TÍNH</div></div><div class="qs-date">Ngày ${today}</div></div>
         <h3>Thông tin căn</h3>
         <table class="qs-table qs-info">${info.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
         <h3>So sánh các phương án thanh toán</h3>
