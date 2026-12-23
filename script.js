@@ -731,7 +731,7 @@ function showUnit(u) {
     const videos = [...[u.video || []].flat(), typeVideos[u.type]].filter(Boolean);
     const mediaItems = [
         ...(u.poster ? [`<figure class="m-item"><img src="${u.poster}" alt="Poster căn ${u.code}" loading="lazy"></figure>`] : []),
-        ...(u.phoiCanh || []).map((p) => `<figure class="m-item"><img src="${p.src}" alt="${p.label}" loading="lazy"><figcaption>${p.label}</figcaption></figure>`),
+        ...(u.phoiCanh || []).map((p) => `<figure class="m-item pc-item"><img src="${p.src}" alt="${p.label}" loading="lazy"><div class="pc-card"><div class="pc-code">${u.code}</div><div class="pc-price">${fmtBillion(u.price)}</div><div class="pc-meta">${u.landArea ? `Lô ${u.landArea} m² · ` : ''}${u.orientation || ''}</div></div><figcaption>${p.label}</figcaption></figure>`),
         ...videos.map((v) => `<video class="m-item" src="${v}" controls playsinline preload="metadata"></video>`),
         ...typeImgs.map((src) => `<figure class="m-item"><img src="${src}" alt="${u.type}" loading="lazy"></figure>`),
         ...layouts.map((l) => `<figure class="m-item"><img src="${l.src}" alt="${l.label}" loading="lazy"><figcaption>${l.label}</figcaption></figure>`),
