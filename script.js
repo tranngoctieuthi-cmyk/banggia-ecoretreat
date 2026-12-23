@@ -67,10 +67,46 @@ function clampPosition() {
     ty = h <= vh ? (vh - h) / 2 : Math.min(0, Math.max(vh - h, ty));
 }
 
+const minimap = document.getElementById('minimap');
+const minimapImg = document.getElementById('minimapImg');
+const mmView = document.getElementById('mmView');
+const MM_WIDTH = 160;
+
+function updateMinimap() {
+    const baseW = img.offsetWidth;
+    const baseH = img.offsetHeight;
+    if (!baseW) return;
+    const mmH = MM_WIDTH * baseH / baseW;
+    minimap.style.width = `${MM_WIDTH}px`;
+    minimap.style.height = `${mmH}px`;
+    const vw = viewer.clientWidth;
+    const vh = viewer.clientHeight;
+    const x0 = -tx / scale;
+    const y0 = -ty / scale;
+    const w = vw / scale;
+    const h = vh / scale;
+    mmView.style.left = `${(x0 / baseW) * MM_WIDTH}px`;
+    mmView.style.top = `${(y0 / baseH) * mmH}px`;
+    mmView.style.width = `${Math.min(1, w / baseW) * MM_WIDTH}px`;
+    mmView.style.height = `${Math.min(1, h / baseH) * mmH}px`;
+}
+
 function render() {
     clampPosition();
     stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    updateMinimap();
 }
+
+minimap.addEventListener('click', (e) => {
+    const rect = minimap.getBoundingClientRect();
+    const fx = (e.clientX - rect.left) / rect.width;
+    const fy = (e.clientY - rect.top) / rect.height;
+    const px = fx * img.offsetWidth;
+    const py = fy * img.offsetHeight;
+    tx = viewer.clientWidth / 2 - px * scale;
+    ty = viewer.clientHeight / 2 - py * scale;
+    render();
+});
 
 function zoomAt(newScale, cx, cy) {
     const clamped = Math.min(MAX_SCALE, Math.max(minScale, newScale));
@@ -291,8 +327,19 @@ function showUnit(u) {
     recalc();
 }
 
+function renderUnitList() {
+    const list = document.getElementById('unitList');
+    list.innerHTML = units.map((u, i) =>
+        `<button class="unit-row" data-i="${i}"><span class="ur-code">${u.code}</span><span class="ur-type">${u.type}</span><span class="ur-price">${fmtBillion(u.price)}</span></button>`
+    ).join('');
+    list.querySelectorAll('.unit-row').forEach((btn) => {
+        btn.addEventListener('click', () => showUnit(units[Number(btn.dataset.i)]));
+    });
+}
+
 function renderUnits() {
     unitsLayer.innerHTML = '';
+    renderUnitList();
     units.forEach((u) => {
         const el = document.createElement('div');
         el.className = `unit ${u.status || 'available'}`;
@@ -319,6 +366,7 @@ document.querySelectorAll('.zone-btn').forEach((btn) => {
         img.alt = plan.alt;
         img.onload = fitToViewer;
         img.src = plan.src;
+        minimapImg.src = plan.src;
     });
 });
 

@@ -183,3 +183,51 @@ body {
 .unit-info .opt { display: block; padding: 4px 0; cursor: pointer; font-weight: 500; }
 .unit-info .summary table tr.final th, .unit-info .summary table tr.final td { font-size: 15px; color: #c2185b; }
 .unit-info .schedule p { margin-top: 4px; }
+
+.minimap {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 160px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #b8c7c1;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.minimap img { display: block; width: 100%; height: auto; pointer-events: none; }
+
+.mm-view {
+    position: absolute;
+    border: 2px solid #e91e63;
+    background: rgba(233, 30, 99, 0.12);
+    pointer-events: none;
+}
+
+.unit-list-wrap { max-width: 900px; margin: 16px auto 0; padding: 0 12px; }
+.unit-list-wrap h3 { color: #2d5f4f; margin-bottom: 8px; }
+.unit-list { display: grid; gap: 6px; }
+.unit-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 120px;
+    gap: 8px;
+    align-items: center;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #dde3e0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+.unit-row:hover { border-color: #2d5f4f; }
+.ur-code { font-weight: 700; color: #2d5f4f; }
+.ur-price { font-weight: 700; color: #c2185b; text-align: right; }
+
+.unit {
+    font-size: 9px;
+    padding: 1px 3px;
+    opacity: 0.9;
+}
