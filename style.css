@@ -274,3 +274,6 @@ body {
 .unit.lot-label:not(.active) { background: transparent; border: none; box-shadow: none; padding: 0; }
 .unit.lot-label:not(.active) .lc, .unit.lot-label:not(.active) .lp { display: none; }
 .lot-poly.active { fill: rgba(233, 30, 99, 0.35); stroke: #c2185b; }
+.pill-btn { display: inline-block; margin: 8px 0; padding: 7px 16px; border-radius: 999px; border: 1px solid #2d5f4f; background: #eaf4ef; color: #2d5f4f; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: inset 0 1px 2px rgba(0,0,0,0.08); }
+.pill-btn:hover { background: #d7ebe1; }
+.quote-table table { margin-top: 4px; }

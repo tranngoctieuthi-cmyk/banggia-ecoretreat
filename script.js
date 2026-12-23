@@ -484,6 +484,8 @@ function showUnit(u) {
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
         <div class="summary"></div>
+        <button type="button" class="pill-btn quote-toggle">Bảng giá tạm tính</button>
+        <div class="quote-table" hidden></div>
         <div class="schedule"></div>` : '<p class="note">Chiết khấu và chính sách bán hàng của khu này chưa có dữ liệu.</p>'}
         ${gallery}
     `;
@@ -492,6 +494,19 @@ function showUnit(u) {
     unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
 
     const summary = unitInfo.querySelector('.summary');
+    const quoteBtn = unitInfo.querySelector('.quote-toggle');
+    const quoteBox = unitInfo.querySelector('.quote-table');
+    if (quoteBtn) {
+        quoteBtn.addEventListener('click', () => {
+            if (!quoteBox.hidden) { quoteBox.hidden = true; return; }
+            const rows = methods.map((m) => {
+                const final = u.officialFinal ? u.officialFinal[m.id] : (u.price * (1 - m.rate) - gift);
+                return `<tr><th>${m.label}</th><td>${fmtBillion(final)}</td></tr>`;
+            }).join('');
+            quoteBox.innerHTML = `<h4>Bảng giá tạm tính</h4><table>${rows}</table><p class="note">${u.officialFinal ? 'Số liệu theo phiếu tính giá.' : 'Tính theo chiết khấu phương án, đã trừ quà tặng.'}</p>`;
+            quoteBox.hidden = false;
+        });
+    }
     const schedule = unitInfo.querySelector('.schedule');
 
     function recalc() {
