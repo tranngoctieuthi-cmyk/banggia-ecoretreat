@@ -414,10 +414,10 @@ const giftByType = {
 };
 
 const paymentMethods = [
-    { id: 'tts95', label: 'TTS 95% (đến khi nhận nhà)', rate: 0.15, schedule: 'Chiết khấu 15%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
-    { id: 'tts70', label: 'TTS 70%', rate: 0.11, schedule: 'Chiết khấu 11%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
-    { id: 'ttc', label: 'TT chuẩn', rate: 0.02, schedule: 'Chiết khấu 2%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
-    { id: 'htls', label: 'HTLS + ân hạn gốc 10% | 30 tháng', rate: 0, schedule: 'Không chiết khấu. Ân hạn gốc 30 tháng, kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'tts95', label: 'TTS 95% (CK 15%)', rate: 0.15, schedule: 'Chiết khấu 15%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'tts70', label: 'TTS 70% (CK 11%)', rate: 0.11, schedule: 'Chiết khấu 11%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'ttc', label: 'TT chuẩn (CK 2%)', rate: 0.02, schedule: 'Chiết khấu 2%. Kỳ đóng tiền chi tiết chưa có dữ liệu.' },
+    { id: 'htls', label: 'Vay NH: HTLS + ân hạn gốc 30 tháng', rate: 0, schedule: 'Không chiết khấu. Ân hạn gốc 30 tháng, kỳ đóng tiền chi tiết chưa có dữ liệu.' },
 ];
 
 const addOns = [
@@ -434,6 +434,62 @@ function setActiveLot(code) {
     document.querySelectorAll('.lot-label, .lot-poly').forEach((el) => {
         el.classList.toggle('active', el.dataset.code === code);
     });
+}
+
+const zonePolicy = {
+    'rung-hong': {
+        title: 'Chính sách bán hàng Rừng Hồng',
+        items: [
+            'Vay ngân hàng: thanh toán 10% đến khi nhận nhà; HTLS + ân hạn gốc 30 tháng, không muộn hơn 31/07/2029.',
+            'TTS 95%: chiết khấu 15%, thanh toán trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027.',
+            'TTS 70%: chiết khấu 11%, thanh toán trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027.',
+            'TT chuẩn: chiết khấu 2%.',
+            'Ưu đãi đặc biệt: 0,5% (KH đã sở hữu BĐS NSL Ecopark) và 0,5% (miễn trừ bảo lãnh NH).',
+            'Quà tặng đặc quyền (ký TTĐC trong tháng 12/2026): Nhà phố Vườn 50 triệu, Biệt thự phố 100 triệu, Nhà phố Trung tâm 150 triệu, Nhà phố đại lộ 200 triệu, Biệt thự Quảng Trường 300 triệu.',
+        ],
+        poster: 'images/policy-rung-hong.jpg',
+    },
+    'retreat-forest': {
+        title: 'Chính sách bán hàng phân khu thấp tầng (áp dụng từ 01/11/2026)',
+        items: [
+            'Thanh toán theo tiến độ: 5% gồm cọc, trong 7 ngày từ TTĐC; 10% trong 30 ngày từ ký HĐMB; 10%/đợt từ 20/03/2027 đến 20/05/2027; 5%/đợt (7 đợt) từ 20/07/2027 đến 20/07/2028; 25% bàn giao dự kiến 09/2028; 5% khi nhận GCN.',
+            'Tiền đặt cọc: 500 triệu/căn đối với Retreat Island và Retreat Forest.',
+            'Vay ngân hàng: thanh toán 15% đến khi nhận nhà; hỗ trợ vay đến 70% giá trị sản phẩm; miễn lãi và gốc 24 tháng (không muộn hơn 28/02/2029).',
+            'Chiết khấu: TT chuẩn 2%; TT sớm 70% 9%; TT sớm 95% 12%; ưu đãi KH thân thiết 0,5%; không nhận bảo lãnh NH 0,5%.',
+        ],
+        poster: 'images/policy-phan-khu-thap-tang.jpg',
+    },
+};
+
+// Lịch thanh toán Rừng Hồng, tính theo giá sau chiết khấu (F) theo đúng tỷ lệ trên poster
+function rhScheduleLines(id, F) {
+    const amt = (p) => fmtBillion(F * p);
+    const plans = {
+        ttc: [
+            'Đặt cọc 200 triệu và ký TTĐC (trong tháng 12/2026)',
+            `10% trong 7 ngày từ ký HĐMB: ${amt(0.10)}`,
+            `10% mỗi đợt, 5 đợt cách 3 tháng (20/03/2027 đến 20/03/2028): ${amt(0.10)} mỗi đợt`,
+            `5% mỗi đợt, 2 đợt (20/06/2028 và 20/09/2028): ${amt(0.05)} mỗi đợt`,
+            `25% khi bàn giao (dự kiến 12/2028): ${amt(0.25)}`,
+            `5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`,
+        ],
+        htls: [
+            `Thanh toán 10% khi ký HĐMB: ${amt(0.10)}`,
+            `Ngân hàng giải ngân 40%: ${amt(0.40)}`,
+            `Thanh toán 15% khi nhận bàn giao (dự kiến 12/2028): ${amt(0.15)}`,
+            `Ngân hàng giải ngân 30%: ${amt(0.30)}`,
+            'Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029',
+        ],
+        tts95: [
+            `Thanh toán 95% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.95)}`,
+            `5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`,
+        ],
+        tts70: [
+            `Thanh toán 70% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.70)}`,
+            'Phần còn lại theo hợp đồng mua bán',
+        ],
+    };
+    return plans[id] || [];
 }
 
 function panelRows(unitInfo) {
@@ -558,6 +614,9 @@ function showUnit(u) {
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
         <table>${infoRows}</table>
+        <h4>${(zonePolicy[u.zone || 'rung-hong'] || zonePolicy['rung-hong']).title}</h4>
+        <ul class="policy-list">${(zonePolicy[u.zone || 'rung-hong'] || zonePolicy['rung-hong']).items.map((t) => `<li>${t}</li>`).join('')}</ul>
+        <img class="policy-poster" src="${(zonePolicy[u.zone || 'rung-hong'] || zonePolicy['rung-hong']).poster}" alt="Poster chính sách bán hàng" loading="lazy">
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
@@ -646,7 +705,7 @@ function showUnit(u) {
             <p class="note">${u.officialFinal ? 'Giá theo phiếu tính giá B-15A (PTG).' : 'Các mức chiết khấu được cộng dồn trên giá gốc. Cách tính cộng dồn chưa được xác nhận.'}</p>`;
 
         schedule.innerHTML = method
-            ? `<h4>Lịch thanh toán</h4>${u.schedules && u.schedules[method.id] ? '<ul>' + u.schedules[method.id].map((t) => `<li>${t}</li>`).join('') + '</ul>' : `<p>${method.schedule}</p>`}`
+            ? `<h4>Lịch thanh toán${u.schedules && u.schedules[method.id] ? '' : ' (theo giá đã chọn)'}</h4>${(() => { const lines = u.schedules && u.schedules[method.id] ? u.schedules[method.id] : (u.officialFinal ? [] : rhScheduleLines(method.id, finalPrice)); return lines.length ? '<ul>' + lines.map((t) => `<li>${t}</li>`).join('') + '</ul>' : `<p>${method.schedule}</p>`; })()}`
             : '<p class="note">Chọn phương thức thanh toán để xem lịch thanh toán.</p>';
     }
 
