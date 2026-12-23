@@ -231,3 +231,7 @@ body {
     padding: 1px 3px;
     opacity: 0.9;
 }
+.gift-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde3e0; border-radius: 6px; margin-bottom: 16px; font-size: 14px; }
+.gift-table th, .gift-table td { padding: 8px 12px; border-bottom: 1px solid #eef2f0; text-align: left; }
+.gift-table th { background: #f4f6f5; color: #2d5f4f; }
+.gift-table td:last-child { font-weight: 700; color: #c2185b; }
