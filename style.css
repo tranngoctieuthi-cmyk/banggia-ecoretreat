@@ -235,3 +235,5 @@ body {
 .gift-table th, .gift-table td { padding: 8px 12px; border-bottom: 1px solid #eef2f0; text-align: left; }
 .gift-table th { background: #f4f6f5; color: #2d5f4f; }
 .gift-table td:last-child { font-weight: 700; color: #c2185b; }
+.type-gallery { display: grid; gap: 8px; }
+.type-gallery img { width: 100%; height: auto; border-radius: 6px; border: 1px solid #dde3e0; }

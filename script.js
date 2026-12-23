@@ -229,6 +229,10 @@ function fmtM2(n) {
     return n.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' m²';
 }
 
+const typeImages = {
+    'Nhà phố Trung tâm': ['images/nha-pho-trung-tam-1.jpg', 'images/nha-pho-trung-tam-2.jpg'],
+};
+
 const giftByType = {
     'Nhà phố Trung tâm': 150000000,
     'Nhà phố Vườn': 50000000,
@@ -274,6 +278,11 @@ function showUnit(u) {
     const addOnsHtml = addOns.map((a) =>
         `<label class="opt"><input type="checkbox" name="addon" value="${a.id}"> ${a.label} (${pct(a.rate)})</label>`
     ).join('');
+
+    const typeImgs = typeImages[u.type] || [];
+    const gallery = typeImgs.length
+        ? `<h4>Nhà mẫu</h4><div class="type-gallery">${typeImgs.map((src) => `<img src="${src}" alt="${u.type}" loading="lazy">`).join('')}</div>`
+        : '';
 
     const policy = u.policy
         ? `<h4>Chính sách bán hàng</h4><ul>${u.policy.map((t) => `<li>${t}</li>`).join('')}</ul>`
