@@ -68,6 +68,14 @@ const units = [
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
+        code: 'HH6-09A', status: 'available',
+        type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
+        landArea: 144, buildArea: 104.5, floorArea: 298.2, price: 12100000000,
+        frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+        poster: 'images/unit-hh6-09a.jpg',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
+    },
+    {
         code: 'QT2-19', x: 69.59, y: 72.42, status: 'available', poly: [[69.18, 73.44], [69.17, 71.39], [70.0, 71.4], [70.03, 73.45]],
         type: 'Nhà phố Vườn', floors: '3 tầng + tum', orientation: 'Đông Bắc',
         landArea: 87.0, buildArea: 64.15, floorArea: 190.96, price: 5683971422,
