@@ -18,28 +18,28 @@ const rungHongSchedule = [
 
 const units = [
     {
-        code: 'TN3-19A', x: 52.8, y: 42.4, status: 'available',
+        code: 'TN3-19A', poly: [[54.2, 40.99], [55.19, 40.95], [55.22, 43.52], [54.21, 43.52]], x: 52.8, y: 42.4, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Đông Bắc',
         landArea: 129.6, buildArea: 103.85, floorArea: 294.25, price: 10047363913,
         frontage: '7,2 m', floor1Height: '4,1 m',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
-        code: 'HH2-08', x: 40.9, y: 42.4, status: 'available',
+        code: 'HH2-08', poly: [[39.48, 41.34], [42.31, 41.32], [42.31, 42.34], [39.48, 42.36]], x: 40.9, y: 42.4, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Bắc',
         landArea: 144.0, buildArea: 104.45, floorArea: 298.21, price: 12086594294,
         frontage: '7,2 m', floor1Height: '4,1 m',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
-        code: 'TN-42', x: 46.0, y: 39.8, status: 'available',
+        code: 'TN-42', poly: [[45.82, 37.94], [46.83, 37.93], [46.84, 40.75], [45.86, 40.76]], x: 46.0, y: 39.8, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
         landArea: 144.0, buildArea: 107.45, floorArea: 303.58, price: 13760385530,
         frontage: '7,2 m', floor1Height: '4,1 m',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
-        code: 'HH2-16', x: 40.9, y: 47.2, status: 'available',
+        code: 'HH2-16', poly: [[39.5, 45.66], [42.34, 45.64], [42.33, 46.92], [39.5, 46.94]], x: 40.9, y: 47.2, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Bắc',
         landArea: 144.0, buildArea: 104.45, floorArea: 298.21, price: 11993074166,
         frontage: '7,2 m', floor1Height: '4,1 m',
@@ -160,7 +160,7 @@ const pointers = new Map();
 let pinchDist = 0;
 
 viewer.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('.unit')) return;
+    if (e.target.closest('.unit, .lot-poly')) return;
     viewer.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
@@ -373,12 +373,30 @@ function renderUnitList() {
 function renderUnits() {
     unitsLayer.innerHTML = '';
     renderUnitList();
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'lot-svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
     units.forEach((u) => {
+        if (!u.poly) return;
+        const poly = document.createElementNS(NS, 'polygon');
+        poly.setAttribute('points', u.poly.map((pt) => pt.join(',')).join(' '));
+        poly.setAttribute('class', `lot-poly ${u.status || 'available'}`);
+        poly.addEventListener('click', (e) => { e.stopPropagation(); showUnit(u); });
+        svg.appendChild(poly);
+    });
+    unitsLayer.appendChild(svg);
+
+    units.forEach((u) => {
+        const cx = u.poly ? u.poly.reduce((a, pt) => a + pt[0], 0) / u.poly.length : u.x;
+        const cy = u.poly ? u.poly.reduce((a, pt) => a + pt[1], 0) / u.poly.length : u.y;
         const el = document.createElement('div');
-        el.className = `unit ${u.status || 'available'}`;
-        el.style.left = `${u.x}%`;
-        el.style.top = `${u.y}%`;
-        el.textContent = u.code;
+        el.className = `unit lot-label ${u.status || 'available'}`;
+        el.style.left = `${cx}%`;
+        el.style.top = `${cy}%`;
+        el.innerHTML = `<span class="lc">${u.code}</span><span class="lp">${fmtBillion(u.price)}</span>`;
         el.title = `${u.code} · ${fmtBillion(u.price)}`;
         el.addEventListener('click', (e) => { e.stopPropagation(); showUnit(u); });
         unitsLayer.appendChild(el);
