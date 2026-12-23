@@ -392,3 +392,13 @@ body.qs-open { overflow: hidden; }
 
 /* Ẩn badge "Powered by Netlify" do Netlify tự chèn vào gói miễn phí */
 #netlify-badge, [id^="netlify-badge"], a[href*="netlify.com/?utm"], a[href^="https://www.netlify.com"][class*="badge"], div[class*="netlify-badge"] { display: none !important; }
+
+/* Plan markers in the QT1-30 card style: green code pill, gold stem and ring dot */
+.unit.lot-label { background: #0f4a2c; color: #ffffff; border: 1.5px solid #d4a64a; border-radius: 6px; padding: 2px 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.35); font-size: 9px; transform: translate(-50%, -100%); margin-top: -6px; }
+.unit.lot-label:not(.active) { background: #0f4a2c; border: 1.5px solid #d4a64a; box-shadow: 0 2px 6px rgba(0,0,0,0.35); padding: 2px 6px; }
+.unit.lot-label:not(.active) .lc { display: inline; font-weight: 800; letter-spacing: 0.3px; }
+.unit.lot-label:not(.active) .lp { display: none; }
+.unit.lot-label .lc { font-weight: 800; letter-spacing: 0.3px; }
+.unit.lot-label .gdot { position: absolute; left: 50%; bottom: -15px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; border: 2.5px solid #d4a64a; box-sizing: border-box; box-shadow: 0 0 0 2px rgba(15,74,44,0.4); }
+.unit.lot-label::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 1.5px; height: 6px; margin-left: -0.75px; background: #d4a64a; }
+.unit.lot-label { position: absolute; }
