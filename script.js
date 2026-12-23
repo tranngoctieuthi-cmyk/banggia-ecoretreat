@@ -293,6 +293,7 @@ function showUnit(u) {
         ${policy}
     `;
     unitInfo.hidden = false;
+    unitInfo.scrollIntoView({ behavior: 'smooth', block: 'start' });
     unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
 
     const summary = unitInfo.querySelector('.summary');
