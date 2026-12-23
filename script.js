@@ -478,35 +478,42 @@ const zonePolicy = {
 
 // Lịch thanh toán Rừng Hồng, tính theo giá sau chiết khấu (F) theo đúng tỷ lệ trên poster
 function rhScheduleLines(id, F) {
-    const row = (t, d, p, extra = {}) => ({ t, d, p, a: p != null ? F * p : (extra.a ?? null) });
+    // Mốc theo phiếu tính giá: tiền cọc 200 triệu nằm trong đợt 10% đầu tiên (7 ngày từ ký TTĐC).
+    const row = (t, d, p, a = null) => ({ t, d, p, a: a != null ? a : (p != null ? F * p : null) });
+    const first = [
+        row('Đặt cọc', '16/12/2026', null, 200000000),
+        row('Thanh toán trong 7 ngày từ ký TTĐC (cùng ngày ký HĐMB dự kiến)', '23/12/2026', 0.10, F * 0.10 - 200000000),
+    ];
     const plans = {
         ttc: [
-            row('Đặt cọc và ký TTĐC', '12/2026', null, { a: 200000000 }),
-            row('Thanh toán 10% trong 7 ngày từ ký HĐMB', 'Sau ký HĐMB', 0.10),
-            row('Đợt 1 – 10%', '20/03/2027', 0.10),
-            row('Đợt 2 – 10%', '20/06/2027', 0.10),
-            row('Đợt 3 – 10%', '20/09/2027', 0.10),
-            row('Đợt 4 – 10%', '20/12/2027', 0.10),
-            row('Đợt 5 – 10%', '20/03/2028', 0.10),
-            row('Đợt 6 – 5%', '20/06/2028', 0.05),
-            row('Đợt 7 – 5%', '20/09/2028', 0.05),
-            row('Thanh toán 25% khi bàn giao', 'Dự kiến 12/2028', 0.25),
-            row('Thanh toán 5% khi nhận Giấy chứng nhận', 'Khi nhận GCN', 0.05),
-        ],
-        htls: [
-            row('Thanh toán 10% khi ký HĐMB', 'Ký HĐMB', 0.10),
-            row('Ngân hàng giải ngân 40%', 'Chưa có ngày cụ thể', 0.40),
-            row('Thanh toán 15% khi nhận bàn giao', 'Dự kiến 12/2028', 0.15),
-            row('Ngân hàng giải ngân 30%', 'Chưa có ngày cụ thể', 0.30),
-            row('Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029', '31/07/2029', null),
+            ...first,
+            row('Đợt 1', '20/03/2027', 0.10),
+            row('Đợt 2', '20/06/2027', 0.10),
+            row('Đợt 3', '20/09/2027', 0.10),
+            row('Đợt 4', '20/12/2027', 0.10),
+            row('Đợt 5', '20/03/2028', 0.10),
+            row('Đợt 6', '20/06/2028', 0.05),
+            row('Đợt 7', '20/09/2028', 0.05),
+            row('Thanh toán khi bàn giao (theo thông báo CĐT)', '12/2028', 0.25),
+            row('Thanh toán khi nhận Giấy chứng nhận quyền sở hữu', 'Theo thông báo nhận GCN', 0.05),
         ],
         tts95: [
-            row('Thanh toán 95% trong 15 ngày từ ký HĐMB', 'Không muộn hơn 15/01/2027', 0.95),
-            row('Phần còn lại theo hợp đồng mua bán', 'Chưa có ngày cụ thể', null),
+            ...first,
+            row('Thanh toán không muộn hơn ngày', '07/01/2027', 0.85),
+            row('Thanh toán khi nhận Giấy chứng nhận quyền sở hữu', 'Theo thông báo nhận GCN', 0.05),
         ],
         tts70: [
-            row('Thanh toán 70% trong 15 ngày từ ký HĐMB', 'Không muộn hơn 15/01/2027', 0.70),
-            row('Phần còn lại theo hợp đồng mua bán', 'Chưa có ngày cụ thể', null),
+            ...first,
+            row('Thanh toán không muộn hơn ngày', '07/01/2027', 0.60),
+            row('Thanh toán khi bàn giao (theo thông báo CĐT)', '12/2028', 0.25),
+            row('Thanh toán khi nhận Giấy chứng nhận quyền sở hữu', 'Theo thông báo nhận GCN', 0.05),
+        ],
+        htls: [
+            ...first,
+            row('Ngân hàng giải ngân (trong 30 ngày từ ký HĐMB)', '22/01/2027', 0.40),
+            row('Khách hàng thanh toán khi bàn giao', '12/2028', 0.15),
+            row('Ngân hàng giải ngân khi bàn giao', '12/2028', 0.30),
+            row('Thanh toán khi nhận Giấy chứng nhận quyền sở hữu', 'Theo thông báo nhận GCN', 0.05),
         ],
     };
     return plans[id] || [];
