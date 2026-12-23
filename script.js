@@ -316,6 +316,7 @@ function showUnit(u) {
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
         <div class="summary"></div>
         <div class="schedule"></div>
+        ${gallery}
         ${policy}
     `;
     unitInfo.hidden = false;
