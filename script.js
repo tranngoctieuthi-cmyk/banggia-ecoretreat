@@ -595,7 +595,7 @@ function buildInfoCanvas(u, unitInfo) {
     return c;
 }
 
-const SALES_CONTACT = { name: 'Thư Haiku · Thi Eco', phone: '0911693736' };
+const SALES_CONTACT = { name: 'THI ECO', phone: '0911693736' };
 
 function showUnit(u) {
     setActiveLot(u.code);
