@@ -594,7 +594,7 @@ function buildQuoteSheetHtml(u) {
             : '<p>Lịch thanh toán chưa có dữ liệu.</p>'}</div>`;
     }).join('');
     return `
-        <div class="qs-head"><div><div class="qs-brand">Eco Retreat · Titan Luxury</div><h2>Phiếu tính giá ${u.code}</h2></div><div class="qs-date">Ngày ${today}</div></div>
+        <div class="qs-head"><div><div class="qs-brand">Eco Retreat · Titan Luxury</div><h2>Phiếu tính giá ${u.code}</h2><div class="qs-draft">BẢN TẠM TÍNH</div></div><div class="qs-date">Ngày ${today}</div></div>
         <h3>Thông tin căn</h3>
         <table class="qs-table qs-info">${info.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
         <h3>So sánh các phương án thanh toán</h3>
@@ -602,7 +602,7 @@ function buildQuoteSheetHtml(u) {
         <tbody><tr><td>Giá gốc</td><td class="num">${fmtBillion(u.price)}</td><td class="num">${fmtVnd(u.price)}</td><td class="num">${(u.price / u.landArea / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>${compare}</tbody></table></div>
         <h3>Lịch thanh toán theo từng phương án</h3>
         ${schedules}
-        <p class="qs-foot">Phiếu tính giá mang tính tạm tính, có thể thay đổi theo chính sách bán hàng tại thời điểm ký hợp đồng.</p>`;
+        <p class="qs-foot">Phiếu tính giá mang tính tạm tính, có thể thay đổi theo chính sách bán hàng tại thời điểm ký hợp đồng.</p><div class="qs-contact">Liên hệ: <strong>${SALES_CONTACT.name}</strong> · ${SALES_CONTACT.phone}</div>`;
 }
 
 function openQuoteSheet(u) {
@@ -617,6 +617,7 @@ function openQuoteSheet(u) {
         overlay.querySelector('.qs-pdf').addEventListener('click', () => window.print());
     }
     overlay.querySelector('#qsPaper').innerHTML = buildQuoteSheetHtml(u);
+    overlay.querySelector('#qsPaper').classList.add('qs-watermarked');
     overlay.hidden = false;
     document.body.classList.add('qs-open');
     overlay.scrollTop = 0;

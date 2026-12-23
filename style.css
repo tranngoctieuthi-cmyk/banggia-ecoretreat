@@ -372,3 +372,10 @@ body.qs-open { overflow: hidden; }
 .tl-date { font-size: 12px; background: #eaf4ef; color: #2d5f4f; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
 .tl-amt { font-size: 13px; color: #1b1b1b; }
 .tl-amt small { color: #5b6b66; }
+.qs-paper { position: relative; }
+.qs-paper.qs-watermarked::before { content: ''; position: absolute; left: 50%; top: 50%; width: 70%; aspect-ratio: 1; transform: translate(-50%, -50%); background: url('images/logo-watermark.png') center / contain no-repeat; opacity: 0.09; pointer-events: none; z-index: 0; }
+.qs-paper > * { position: relative; z-index: 1; }
+.qs-draft { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; color: #c2185b; border: 1.5px solid #c2185b; padding: 2px 8px; border-radius: 4px; }
+.qs-contact { margin-top: 12px; padding: 10px 12px; background: #2d5f4f; color: #fff; border-radius: 8px; font-size: 14px; text-align: center; }
+.qs-contact strong { color: #ffe082; }
+@media print { .qs-paper.qs-watermarked::before { opacity: 0.09; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .qs-contact { background: #2d5f4f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
