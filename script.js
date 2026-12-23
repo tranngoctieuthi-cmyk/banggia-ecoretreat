@@ -597,6 +597,64 @@ function buildInfoCanvas(u, unitInfo) {
 
 const SALES_CONTACT = { name: 'THI ECO', phone: '0911693736' };
 
+
+function finalPriceOf(u, m) {
+    return (u.officialFinal && u.officialFinal[m.id] != null) ? u.officialFinal[m.id] : u.price * (1 - m.rate);
+}
+
+function scheduleOf(u, m) {
+    const raw = (u.schedules && u.schedules[m.id]) ? u.schedules[m.id]
+        : (u.officialFinal ? [] : rhScheduleLines(m.id, finalPriceOf(u, m)));
+    return raw.map((l) => (typeof l === 'string' ? l : l.t));
+}
+
+function buildQuoteSheetHtml(u) {
+    const methods = u.methods || paymentMethods;
+    const info = [
+        ['Mã căn', u.code], ['Loại sản phẩm', u.type], ['Số tầng', u.floors], ['Hướng', u.orientation],
+        ['Diện tích đất', fmtM2(u.landArea)], ['Diện tích xây dựng', fmtM2(u.buildArea)],
+        ['Tổng diện tích sàn', fmtM2(u.floorArea)], ['Mặt ngang', u.frontage], ['Chiều cao tầng 1', u.floor1Height],
+    ];
+    const today = new Date().toLocaleDateString('vi-VN');
+    const compare = methods.map((m) => {
+        const f = finalPriceOf(u, m);
+        return `<tr><td>${m.label}</td><td class="num">${fmtBillion(f)}</td><td class="num">${fmtVnd(f)}</td><td class="num">${(f / u.landArea / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>`;
+    }).join('');
+    const schedules = methods.map((m) => {
+        const lines = scheduleOf(u, m);
+        return `<div class="qs-sch"><h3>${m.label}</h3>${lines.length
+            ? `<ol>${lines.map((t) => `<li>${t}</li>`).join('')}</ol>`
+            : '<p>Lịch thanh toán chưa có dữ liệu.</p>'}</div>`;
+    }).join('');
+    return `
+        <div class="qs-head"><div><div class="qs-brand">Eco Retreat · Titan Luxury</div><h2>Phiếu tính giá ${u.code}</h2></div><div class="qs-date">Ngày ${today}</div></div>
+        <h3>Thông tin căn</h3>
+        <table class="qs-table qs-info">${info.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table>
+        <h3>So sánh các phương án thanh toán</h3>
+        <div class="qs-wrap"><table class="qs-table"><thead><tr><th>Phương án</th><th class="num">Tổng giá (gồm VAT, KPBT)</th><th class="num">Giá (đồng)</th><th class="num">Đơn giá đất</th></tr></thead>
+        <tbody><tr><td>Giá gốc</td><td class="num">${fmtBillion(u.price)}</td><td class="num">${fmtVnd(u.price)}</td><td class="num">${(u.price / u.landArea / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>${compare}</tbody></table></div>
+        <h3>Lịch thanh toán theo từng phương án</h3>
+        ${schedules}
+        <p class="qs-foot">Phiếu tính giá mang tính tạm tính, có thể thay đổi theo chính sách bán hàng tại thời điểm ký hợp đồng.</p>`;
+}
+
+function openQuoteSheet(u) {
+    let overlay = document.getElementById('quoteSheet');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'quoteSheet';
+        overlay.className = 'qs-overlay';
+        overlay.innerHTML = `<div class="qs-bar"><button type="button" class="qs-close">Đóng</button></div><div class="qs-scroll"><div class="qs-paper" id="qsPaper"></div><div class="qs-actions"><button type="button" class="pill-btn qs-pdf">Xuất PDF</button></div></div>`;
+        document.body.appendChild(overlay);
+        overlay.querySelector('.qs-close').addEventListener('click', () => { overlay.hidden = true; document.body.classList.remove('qs-open'); });
+        overlay.querySelector('.qs-pdf').addEventListener('click', () => window.print());
+    }
+    overlay.querySelector('#qsPaper').innerHTML = buildQuoteSheetHtml(u);
+    overlay.hidden = false;
+    document.body.classList.add('qs-open');
+    overlay.scrollTop = 0;
+}
+
 function showUnit(u) {
     setActiveLot(u.code);
     const pricePerM2 = Math.round(u.price / u.landArea);
@@ -670,6 +728,7 @@ function showUnit(u) {
         <div class="share-row">
             <button type="button" class="pill-btn copy-text">Sao chép tin nhắn Zalo</button>
             <button type="button" class="pill-btn copy-img">Sao chép ảnh</button>
+            <button type="button" class="pill-btn quote-sheet-btn">Phiếu tính giá</button>
             <span class="copy-msg" aria-live="polite"></span>
         </div>
     `;
@@ -684,6 +743,7 @@ function showUnit(u) {
         unitInfo.querySelector('.m-prev').addEventListener('click', () => strip.scrollBy({ left: -step(), behavior: 'smooth' }));
         unitInfo.querySelector('.m-next').addEventListener('click', () => strip.scrollBy({ left: step(), behavior: 'smooth' }));
     }
+    unitInfo.querySelector('.quote-sheet-btn').addEventListener('click', () => openQuoteSheet(u));
     const copyMsg = unitInfo.querySelector('.copy-msg');
     const flash = (t) => { copyMsg.textContent = t; setTimeout(() => { copyMsg.textContent = ''; }, 2500); };
 
