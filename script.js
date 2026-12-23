@@ -1,36 +1,49 @@
 // Căn hộ: x, y là tọa độ tính bằng % chiều rộng/chiều cao ảnh mặt bằng (0–100).
 // Điền dữ liệu giỏ hàng vào đây sau khi có tọa độ từng căn.
+const rungHongPolicy = [
+    'HTLS + ân hạn gốc 10% | 30 tháng',
+    'Đến khi nhận nhà, TTS 95%: chiết khấu 15%',
+    'TTS 70%: chiết khấu 11%',
+    'TT chuẩn: chiết khấu 2%',
+    'Ưu đãi đặc biệt khi thân thiết: chiết khấu 0,5%',
+    'Miễn thủ tục bảo lãnh: chiết khấu 0,5%',
+];
+
+const rungHongSchedule = [
+    'TTS 95% (đến khi nhận nhà): chiết khấu 15%',
+    'TTS 70%: chiết khấu 11%',
+    'TT chuẩn: chiết khấu 2%',
+    'HTLS + ân hạn gốc 10% | 30 tháng',
+];
+
 const units = [
     {
         code: 'TN3-19A', x: 52.8, y: 42.4, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Đông Bắc',
         landArea: 129.6, buildArea: 103.85, floorArea: 294.25, price: 10047363913,
         frontage: '7,2 m', floor1Height: '4,1 m',
-        policy: [
-            'HTLS + ân hạn gốc 10% | 30 tháng',
-            'TTS 95%: chiết khấu 15%',
-            'TTS 70%: chiết khấu 11%',
-            'TT chuẩn: chiết khấu 2%',
-            'Ưu đãi đặc biệt: chiết khấu 0,5% (khi thân thiết)',
-        ],
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
         code: 'HH2-08', x: 40.9, y: 42.4, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Bắc',
         landArea: 144.0, buildArea: 104.45, floorArea: 298.21, price: 12086594294,
-        frontage: '7,2 m', floor1Height: '4,1 m', policy: null,
+        frontage: '7,2 m', floor1Height: '4,1 m',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
         code: 'TN-42', x: 46.0, y: 39.8, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Nam',
         landArea: 144.0, buildArea: 107.45, floorArea: 303.58, price: 13760385530,
-        frontage: '7,2 m', floor1Height: '4,1 m', policy: null,
+        frontage: '7,2 m', floor1Height: '4,1 m',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
         code: 'HH2-16', x: 40.9, y: 47.2, status: 'available',
         type: 'Nhà phố Trung tâm', floors: '3 tầng + tum', orientation: 'Tây Bắc',
         landArea: 144.0, buildArea: 104.45, floorArea: 298.21, price: 11993074166,
-        frontage: '7,2 m', floor1Height: '4,1 m', policy: null,
+        frontage: '7,2 m', floor1Height: '4,1 m',
+        policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
 ];
 
