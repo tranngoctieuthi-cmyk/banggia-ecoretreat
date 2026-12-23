@@ -258,13 +258,14 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 1px;
-    background: rgba(255, 255, 255, 0.9);
-    color: #1b1b1b;
-    border: 1px solid #1b5e20;
+    background: #2e7d32;
+    color: #ffffff;
+    border: 1px solid #0b3d12;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     padding: 1px 3px;
     font-size: 8px;
     line-height: 1.2;
     opacity: 1;
 }
 .unit.lot-label .lc { font-weight: 700; }
-.unit.lot-label .lp { font-weight: 700; color: #c2185b; font-size: 8px; }
+.unit.lot-label .lp { font-weight: 700; color: #ffe082; font-size: 8px; }
