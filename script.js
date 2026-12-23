@@ -62,8 +62,9 @@ const units = [
     {
         code: 'QT1-30', x: 67.78, y: 70.38, status: 'available', poly: [[67.26, 71.41], [67.23, 69.36], [68.3, 69.36], [68.31, 71.41]],
         type: 'Nhà phố Vườn', floors: '3 tầng + tum', orientation: 'Tây Nam',
-        landArea: 108.75, buildArea: 70.38, floorArea: 209.73, price: 7311687677,
+        landArea: 108.75, buildArea: 70.38, floorArea: 209.73, price: 7320000000,
         frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+        poster: 'images/unit-qt1-30.jpg',
         policy: rungHongPolicy, paymentSchedule: rungHongSchedule,
     },
     {
@@ -625,6 +626,7 @@ function showUnit(u) {
             <button class="unit-info-close" aria-label="Đóng">×</button>
         </div>
         <table>${infoRows}</table>
+        ${u.poster ? `<img class="policy-poster" src="${u.poster}" alt="Poster căn ${u.code}" loading="lazy">` : ''}
         ${hasDiscount ? `<h4>Chọn chiết khấu</h4>
         <fieldset class="opts"><legend>Phương thức thanh toán (chọn 1)</legend>${methodsHtml}</fieldset>
         <fieldset class="opts"><legend>Ưu đãi cộng thêm (tick nhiều)</legend>${addOnsHtml}</fieldset>
