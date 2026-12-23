@@ -436,6 +436,84 @@ function setActiveLot(code) {
     });
 }
 
+function panelRows(unitInfo) {
+    return [...unitInfo.querySelectorAll(':scope > table tr')].map((tr) => {
+        const th = tr.querySelector('th'); const td = tr.querySelector('td');
+        return th && td ? [th.innerText.trim(), td.innerText.trim()] : null;
+    }).filter(Boolean);
+}
+
+function selectedInfo(unitInfo) {
+    const pay = unitInfo.querySelector('input[name="pay"]:checked');
+    const payLabel = pay ? pay.closest('label').innerText.trim() : '';
+    const final = unitInfo.querySelector('.summary tr.final td');
+    const schedule = [...unitInfo.querySelectorAll('.schedule li')].map((li) => li.innerText.trim());
+    return { payLabel, finalText: final ? final.innerText.trim() : '', schedule };
+}
+
+function buildZaloMessage(u, unitInfo) {
+    const info = selectedInfo(unitInfo);
+    const lines = [
+        `Eco Retreat - Căn ${u.code}`,
+        ...panelRows(unitInfo).filter(([k]) => !k.startsWith('Chọn') && !k.startsWith('Phương thức')).map(([k, v]) => `${k}: ${v}`),
+    ];
+    if (info.payLabel) {
+        lines.push('', `Phương án: ${info.payLabel}`);
+        if (info.finalText) lines.push(`Giá thanh toán dự kiến: ${info.finalText}`);
+    }
+    if (info.schedule.length) {
+        lines.push('', 'Lịch thanh toán:', ...info.schedule.map((t) => `- ${t}`));
+    }
+    lines.push('', 'Liên hệ để được tư vấn chi tiết.');
+    return lines.join('\n');
+}
+
+function buildInfoCanvas(u, unitInfo) {
+    const info = selectedInfo(unitInfo);
+    const rows = panelRows(unitInfo).filter(([k]) => !k.startsWith('Chọn') && !k.startsWith('Phương thức'));
+    const W = 760, PAD = 28, LH = 26;
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('2d');
+    const wrapLines = (text, maxW) => {
+        const words = text.split(' '); const out = []; let cur = '';
+        words.forEach((w) => {
+            const t = cur ? cur + ' ' + w : w;
+            if (ctx.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
+        });
+        if (cur) out.push(cur);
+        return out;
+    };
+    ctx.font = '16px sans-serif';
+    const body = [];
+    rows.forEach(([k, v]) => body.push({ text: `${k}: ${v}`, bold: false }));
+    if (info.payLabel) body.push({ text: `Phương án: ${info.payLabel}`, bold: true });
+    if (info.finalText) body.push({ text: `Giá thanh toán dự kiến: ${info.finalText}`, bold: true, color: '#c2185b' });
+    if (info.schedule.length) {
+        body.push({ text: 'Lịch thanh toán:', bold: true });
+        info.schedule.forEach((t) => body.push({ text: `• ${t}`, bold: false }));
+    }
+    const contentW = W - PAD * 2;
+    const laid = [];
+    body.forEach((b) => {
+        ctx.font = b.bold ? 'bold 16px sans-serif' : '16px sans-serif';
+        wrapLines(b.text, contentW).forEach((l) => laid.push({ text: l, bold: b.bold, color: b.color }));
+    });
+    c.width = W;
+    c.height = PAD * 2 + 70 + laid.length * LH + 20;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#2d5f4f'; ctx.fillRect(0, 0, W, 60);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(`Eco Retreat · Căn ${u.code}`, PAD, 39);
+    let y = 60 + PAD;
+    laid.forEach((l) => {
+        ctx.font = l.bold ? 'bold 16px sans-serif' : '16px sans-serif';
+        ctx.fillStyle = l.color || '#1b1b1b';
+        ctx.fillText(l.text, PAD, y);
+        y += LH;
+    });
+    return c;
+}
+
 function showUnit(u) {
     setActiveLot(u.code);
     const pricePerM2 = Math.round(u.price / u.landArea);
@@ -487,6 +565,11 @@ function showUnit(u) {
         <button type="button" class="pill-btn quote-toggle">Bảng giá tạm tính</button>
         <div class="quote-table" hidden></div>
         <div class="schedule"></div>` : '<p class="note">Chiết khấu và chính sách bán hàng của khu này chưa có dữ liệu.</p>'}
+        <div class="share-row">
+            <button type="button" class="pill-btn copy-text">Sao chép tin nhắn Zalo</button>
+            <button type="button" class="pill-btn copy-img">Sao chép ảnh</button>
+            <span class="copy-msg" aria-live="polite"></span>
+        </div>
         ${gallery}
     `;
     unitInfo.hidden = false;
@@ -494,6 +577,34 @@ function showUnit(u) {
     unitInfo.querySelector('.unit-info-close').addEventListener('click', () => { unitInfo.hidden = true; });
 
     const summary = unitInfo.querySelector('.summary');
+    const copyMsg = unitInfo.querySelector('.copy-msg');
+    const flash = (t) => { copyMsg.textContent = t; setTimeout(() => { copyMsg.textContent = ''; }, 2500); };
+
+    unitInfo.querySelector('.copy-text').addEventListener('click', async () => {
+        const text = buildZaloMessage(u, unitInfo);
+        try {
+            await navigator.clipboard.writeText(text);
+            flash('Đã sao chép tin nhắn.');
+        } catch (e) {
+            flash('Không sao chép được. Hãy chọn và copy thủ công.');
+        }
+    });
+    unitInfo.querySelector('.copy-img').addEventListener('click', async () => {
+        const canvas = buildInfoCanvas(u, unitInfo);
+        canvas.toBlob(async (blob) => {
+            try {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                flash('Đã sao chép ảnh.');
+            } catch (e) {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `${u.code}.png`;
+                a.click();
+                flash('Trình duyệt chặn sao chép, đã tải ảnh về.');
+            }
+        }, 'image/png');
+    });
+
     const quoteBtn = unitInfo.querySelector('.quote-toggle');
     const quoteBox = unitInfo.querySelector('.quote-table');
     if (quoteBtn) {
