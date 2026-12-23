@@ -464,32 +464,43 @@ const zonePolicy = {
 // Lịch thanh toán Rừng Hồng, tính theo giá sau chiết khấu (F) theo đúng tỷ lệ trên poster
 function rhScheduleLines(id, F) {
     const amt = (p) => fmtBillion(F * p);
+    const m = (t, p) => ({ t, p });
     const plans = {
         ttc: [
-            'Cột mốc 1 – Đặt cọc và ký TTĐC (tháng 12/2026): 200 triệu',
-            `Cột mốc 2 – 10% trong 7 ngày từ ký HĐMB: ${amt(0.10)}`,
-            `Cột mốc 3 – 10% mỗi đợt, 5 đợt cách 3 tháng (20/03/2027, 20/06/2027, 20/09/2027, 20/12/2027, 20/03/2028): ${amt(0.10)} mỗi đợt`,
-            `Cột mốc 4 – 5% mỗi đợt, 2 đợt (20/06/2028 và 20/09/2028): ${amt(0.05)} mỗi đợt`,
-            `Cột mốc 5 – 25% khi bàn giao (dự kiến 12/2028): ${amt(0.25)}`,
-            `Cột mốc 6 – 5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`,
+            m('Đặt cọc và ký TTĐC (tháng 12/2026): 200 triệu', null),
+            m(`10% trong 7 ngày từ ký HĐMB: ${amt(0.10)}`, 0.10),
+            m(`10% mỗi đợt, 5 đợt cách 3 tháng (20/03/2027 → 20/03/2028): ${amt(0.10)} mỗi đợt`, 0.50),
+            m(`5% mỗi đợt, 2 đợt (20/06/2028 và 20/09/2028): ${amt(0.05)} mỗi đợt`, 0.10),
+            m(`25% khi bàn giao (dự kiến 12/2028): ${amt(0.25)}`, 0.25),
+            m(`5% khi nhận Giấy chứng nhận quyền sở hữu: ${amt(0.05)}`, 0.05),
         ],
         htls: [
-            `Cột mốc 1 – Thanh toán 10% khi ký HĐMB: ${amt(0.10)}`,
-            `Cột mốc 2 – Ngân hàng giải ngân 40%: ${amt(0.40)}`,
-            `Cột mốc 3 – Thanh toán 15% khi nhận bàn giao (dự kiến 12/2028): ${amt(0.15)}`,
-            `Cột mốc 4 – Ngân hàng giải ngân 30%: ${amt(0.30)}`,
-            'Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029',
+            m(`Thanh toán 10% khi ký HĐMB: ${amt(0.10)}`, 0.10),
+            m(`Ngân hàng giải ngân 40%: ${amt(0.40)}`, 0.40),
+            m(`Thanh toán 15% khi nhận bàn giao (dự kiến 12/2028): ${amt(0.15)}`, 0.15),
+            m(`Ngân hàng giải ngân 30%: ${amt(0.30)}`, 0.30),
+            m('Miễn phí trả nợ trước hạn; kết thúc HTLS không muộn hơn 31/07/2029', null),
         ],
         tts95: [
-            `Cột mốc 1 – Thanh toán 95% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.95)}`,
-            'Phần còn lại theo hợp đồng mua bán',
+            m(`Thanh toán 95% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.95)}`, 0.95),
+            m('Phần còn lại theo hợp đồng mua bán', null),
         ],
         tts70: [
-            `Cột mốc 1 – Thanh toán 70% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.70)}`,
-            'Phần còn lại theo hợp đồng mua bán',
+            m(`Thanh toán 70% trong 15 ngày từ ký HĐMB, không muộn hơn 15/01/2027: ${amt(0.70)}`, 0.70),
+            m('Phần còn lại theo hợp đồng mua bán', null),
         ],
     };
     return plans[id] || [];
+}
+
+function renderTimeline(lines) {
+    const items = lines.map((l) => (typeof l === 'string' ? { t: l, p: null } : l));
+    return `<div class="tl">${items.map((it, i) => `
+        <div class="tl-item">
+            <span class="tl-dot">${i + 1}</span>
+            <div class="tl-text">${it.t}</div>
+            ${it.p ? `<div class="tl-bar"><i style="width:${Math.min(100, it.p * 100)}%"></i></div><div class="tl-pct">${(it.p * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%</div>` : ''}
+        </div>`).join('')}</div>`;
 }
 
 function panelRows(unitInfo) {
@@ -503,7 +514,7 @@ function selectedInfo(unitInfo) {
     const pay = unitInfo.querySelector('input[name="pay"]:checked');
     const payLabel = pay ? pay.closest('label').innerText.trim() : '';
     const final = unitInfo.querySelector('.summary tr.final td');
-    const schedule = [...unitInfo.querySelectorAll('.schedule li')].map((li) => li.innerText.trim());
+    const schedule = [...unitInfo.querySelectorAll('.schedule .tl-text')].map((el) => el.innerText.trim());
     return { payLabel, finalText: final ? final.innerText.trim() : '', schedule };
 }
 
@@ -702,7 +713,7 @@ function showUnit(u) {
             <p class="note">${u.officialFinal ? 'Giá theo phiếu tính giá B-15A (PTG).' : 'Các mức chiết khấu được cộng dồn trên giá gốc. Cách tính cộng dồn chưa được xác nhận.'}</p>`;
 
         schedule.innerHTML = method
-            ? `<h4>Lịch thanh toán${u.schedules && u.schedules[method.id] ? '' : ' (theo giá đã chọn)'}</h4>${(() => { const lines = u.schedules && u.schedules[method.id] ? u.schedules[method.id] : (u.officialFinal ? [] : rhScheduleLines(method.id, finalPrice)); return lines.length ? '<ul>' + lines.map((t) => `<li>${t}</li>`).join('') + '</ul>' : `<p>${method.schedule}</p>`; })()}`
+            ? `<h4>Lịch thanh toán: ${method.label}</h4>${(() => { const lines = u.schedules && u.schedules[method.id] ? u.schedules[method.id] : (u.officialFinal ? [] : rhScheduleLines(method.id, finalPrice)); return lines.length ? renderTimeline(lines) : `<p>${method.schedule}</p>`; })()}`
             : '<p class="note">Chọn phương thức thanh toán để xem lịch thanh toán.</p>';
     }
 

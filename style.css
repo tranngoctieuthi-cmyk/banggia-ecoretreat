@@ -282,3 +282,10 @@ body {
 .copy-msg { font-size: 13px; color: #2d5f4f; font-weight: 600; }
 .policy-list { padding-left: 18px; font-size: 14px; line-height: 1.5; }
 .policy-poster { width: 100%; height: auto; border-radius: 6px; border: 1px solid #dde3e0; margin: 8px 0; }
+.tl { position: relative; margin: 10px 0 4px 34px; padding-left: 18px; border-left: 3px solid #2d5f4f; }
+.tl-item { position: relative; margin-bottom: 14px; }
+.tl-dot { position: absolute; left: -43px; top: -2px; width: 26px; height: 26px; border-radius: 50%; background: #2d5f4f; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px #eaf4ef; }
+.tl-text { font-size: 14px; line-height: 1.45; font-weight: 500; color: #1b1b1b; }
+.tl-bar { height: 8px; background: #e8efeb; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+.tl-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ec407a, #c2185b); border-radius: 4px; }
+.tl-pct { font-size: 12px; font-weight: 700; color: #c2185b; margin-top: 2px; }
