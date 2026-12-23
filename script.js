@@ -257,6 +257,42 @@ units.push({
     landArea: 576.5, buildArea: 178, floorArea: 582, price: 50300000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
+units.push({
+    code: 'HP7-31', zone: 'rung-phuong', x: 85.33, y: 58.49, status: 'available', poly: [[84.63, 57.49], [86.03, 57.49], [86.03, 59.49], [84.63, 59.49]],
+    type: 'Biệt thự Song lập', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
+    landArea: 219, buildArea: 'Chưa có dữ liệu', floorArea: 219, price: 10900000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'HP8-31', zone: 'rung-phuong', x: 68.67, y: 17.81, status: 'available', poly: [[67.97, 16.81], [69.37, 16.81], [69.37, 18.81], [67.97, 18.81]],
+    type: 'Biệt thự Song lập', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
+    landArea: 180, buildArea: 'Chưa có dữ liệu', floorArea: 180, price: 9800000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'HP8-33', zone: 'rung-phuong', x: 69.35, y: 17.13, status: 'available', poly: [[68.65, 16.13], [70.05, 16.13], [70.05, 18.13], [68.65, 18.13]],
+    type: 'Biệt thự Song lập', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
+    landArea: 180, buildArea: 'Chưa có dữ liệu', floorArea: 180, price: 9800000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'B1-20', zone: 'retreat-forest', x: 62.82, y: 43.91, status: 'available', poly: [[62.12, 42.91], [63.52, 42.91], [63.52, 44.91], [62.12, 44.91]],
+    type: 'Dinh thự Rừng - Rẻ Quạt (Xẻ Khe)', floors: 'Chưa có dữ liệu', orientation: 'Đông Nam',
+    landArea: 576.5, buildArea: '178', floorArea: 582, price: 56300000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'B10-29', zone: 'retreat-forest', x: 39.53, y: 35.16, status: 'available', poly: [[38.83, 34.16], [40.23, 34.16], [40.23, 36.16], [38.83, 36.16]],
+    type: 'Dinh thự Rừng - Rẻ Quạt (Xẻ Khe)', floors: 'Chưa có dữ liệu', orientation: 'Đông Bắc',
+    landArea: 576.5, buildArea: '178', floorArea: 582, price: 47000000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
+units.push({
+    code: 'C1-15A', zone: 'retreat-forest', x: 67.4, y: 40.33, status: 'available', poly: [[66.7, 39.33], [68.1, 39.33], [68.1, 41.33], [66.7, 41.33]],
+    type: 'Villa Rừng ĐB Song lập hầm', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
+    landArea: 232, buildArea: '104', floorArea: 367, price: 22100000000,
+    frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
+});
 const unitsLayer = document.getElementById('unitsLayer');
 
 const MAX_SCALE = 6;
