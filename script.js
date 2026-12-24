@@ -222,73 +222,73 @@ const viewer = document.getElementById('viewer');
 const stage = document.getElementById('stage');
 const img = document.getElementById('planImg');
 units.push({
-    code: 'TN5-03', zone: 'rung-phuong', x: 34.1, y: 13.7, status: 'available', poly: [[33.4, 12.7], [34.8, 12.7], [34.8, 14.7], [33.4, 14.7]],
+    code: 'TN5-03', zone: 'rung-phuong', x: 34.1, y: 13.7, status: 'available',
     type: 'Nhà phố Đại Lô (7.2x20)', floors: '3 tầng + tum', orientation: 'Đông Nam',
     landArea: 144, buildArea: 'Chưa có dữ liệu', floorArea: 285, price: 14600000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'TN5-15A', zone: 'rung-phuong', x: 34.1, y: 23.1, status: 'available', poly: [[33.4, 22.1], [34.8, 22.1], [34.8, 24.1], [33.4, 24.1]],
+    code: 'TN5-15A', zone: 'rung-phuong', x: 34.1, y: 23.1, status: 'available',
     type: 'Nhà phố Đại Lô (7.2x20)', floors: '3 tầng + tum', orientation: 'Đông Nam',
     landArea: 144, buildArea: 'Chưa có dữ liệu', floorArea: 287, price: 14400000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'QT-157', zone: 'rung-phuong', x: 35.7, y: 45.0, status: 'available', poly: [[35.0, 44.0], [36.4, 44.0], [36.4, 46.0], [35.0, 46.0]],
+    code: 'QT-157', zone: 'rung-phuong', x: 35.7, y: 45.0, status: 'available',
     type: 'Nhà phố Đại Lô (7.2x20)', floors: '3 tầng + tum', orientation: 'Đông Bắc',
     landArea: 144, buildArea: 'Chưa có dữ liệu', floorArea: 280, price: 14200000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'B-20', zone: 'retreat-forest', x: 58.1, y: 40.6, status: 'available', poly: [[57.4, 39.6], [58.8, 39.6], [58.8, 41.6], [57.4, 41.6]],
+    code: 'B-20', zone: 'retreat-forest', x: 58.1, y: 40.6, status: 'available',
     type: 'Villa Rừng ĐB Đơn lập hầm', floors: 'Chưa có dữ liệu', orientation: 'Tây Bắc',
     landArea: 439, buildArea: 174, floorArea: 565.7, price: 42100000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'B1-21', zone: 'retreat-forest', x: 61.8, y: 46.2, status: 'available', poly: [[61.1, 45.2], [62.5, 45.2], [62.5, 47.2], [61.1, 47.2]],
+    code: 'B1-21', zone: 'retreat-forest', x: 61.8, y: 46.2, status: 'available',
     type: 'Dinh thự Rừng - Rẻ Quạt', floors: 'Chưa có dữ liệu', orientation: 'Đông Bắc',
     landArea: 576.5, buildArea: 178, floorArea: 582, price: 62300000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'B10-30', zone: 'retreat-forest', x: 38.6, y: 37.3, status: 'available', poly: [[37.9, 36.3], [39.3, 36.3], [39.3, 38.3], [37.9, 38.3]],
+    code: 'B10-30', zone: 'retreat-forest', x: 38.6, y: 37.3, status: 'available',
     type: 'Dinh thự Rừng - Rẻ Quạt', floors: 'Chưa có dữ liệu', orientation: 'Đông Bắc',
     landArea: 576.5, buildArea: 178, floorArea: 582, price: 50300000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'HP7-31', zone: 'rung-phuong', x: 85.33, y: 58.49, status: 'available', poly: [[84.63, 57.49], [86.03, 57.49], [86.03, 59.49], [84.63, 59.49]],
+    code: 'HP7-31', zone: 'rung-phuong', x: 85.33, y: 58.49, status: 'available',
     type: 'Biệt thự Song lập', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
     landArea: 219, buildArea: 'Chưa có dữ liệu', floorArea: 219, price: 10900000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'HP8-31', zone: 'rung-phuong', x: 68.67, y: 17.81, status: 'available', poly: [[67.97, 16.81], [69.37, 16.81], [69.37, 18.81], [67.97, 18.81]],
+    code: 'HP8-31', zone: 'rung-phuong', x: 68.67, y: 17.81, status: 'available',
     type: 'Biệt thự Song lập', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
     landArea: 180, buildArea: 'Chưa có dữ liệu', floorArea: 180, price: 9800000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'HP8-33', zone: 'rung-phuong', x: 69.35, y: 17.13, status: 'available', poly: [[68.65, 16.13], [70.05, 16.13], [70.05, 18.13], [68.65, 18.13]],
+    code: 'HP8-33', zone: 'rung-phuong', x: 69.35, y: 17.13, status: 'available',
     type: 'Biệt thự Song lập', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
     landArea: 180, buildArea: 'Chưa có dữ liệu', floorArea: 180, price: 9800000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'B1-20', zone: 'retreat-forest', x: 62.82, y: 43.91, status: 'available', poly: [[62.12, 42.91], [63.52, 42.91], [63.52, 44.91], [62.12, 44.91]],
+    code: 'B1-20', zone: 'retreat-forest', x: 62.82, y: 43.91, status: 'available',
     type: 'Dinh thự Rừng - Rẻ Quạt (Xẻ Khe)', floors: 'Chưa có dữ liệu', orientation: 'Đông Nam',
     landArea: 576.5, buildArea: '178', floorArea: 582, price: 56300000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'B10-29', zone: 'retreat-forest', x: 39.53, y: 35.16, status: 'available', poly: [[38.83, 34.16], [40.23, 34.16], [40.23, 36.16], [38.83, 36.16]],
+    code: 'B10-29', zone: 'retreat-forest', x: 39.53, y: 35.16, status: 'available',
     type: 'Dinh thự Rừng - Rẻ Quạt (Xẻ Khe)', floors: 'Chưa có dữ liệu', orientation: 'Đông Bắc',
     landArea: 576.5, buildArea: '178', floorArea: 582, price: 47000000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
 });
 units.push({
-    code: 'C1-15A', zone: 'retreat-forest', x: 67.4, y: 40.33, status: 'available', poly: [[66.7, 39.33], [68.1, 39.33], [68.1, 41.33], [66.7, 41.33]],
+    code: 'C1-15A', zone: 'retreat-forest', x: 67.4, y: 40.33, status: 'available',
     type: 'Villa Rừng ĐB Song lập hầm', floors: 'Chưa có dữ liệu', orientation: 'Chưa có dữ liệu',
     landArea: 232, buildArea: '104', floorArea: 367, price: 22100000000,
     frontage: 'Chưa có dữ liệu', floor1Height: 'Chưa có dữ liệu',
