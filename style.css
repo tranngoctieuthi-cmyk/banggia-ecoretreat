@@ -431,3 +431,31 @@ body.qs-open { overflow: hidden; }
     .intro { grid-template-columns: 1fr; }
     .intro-video { max-height: 60vh; margin: 0 auto; }
 }
+
+/* Khung mặt bằng bo cong + nút zoom dễ thao tác */
+.viewer {
+    border: 2px solid #2d5f4f;
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(45, 95, 79, 0.18);
+}
+.controls {
+    right: 16px;
+    bottom: 16px;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #b8c7c1;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+}
+.controls button {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+}
+.controls button:hover { background: #3c7a66; }
+.controls button:active { transform: scale(0.95); }
