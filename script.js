@@ -307,6 +307,8 @@ Object.assign(units.find((u) => u.code === 'B1-20'), { poly: [[63.76, 42.84], [6
 Object.assign(units.find((u) => u.code === 'B10-29'), { poly: [[40.32, 33.92], [39.84, 33.88], [39.26, 34.17], [39.28, 34.24], [39.24, 34.35], [39.14, 34.28], [39.14, 34.35], [39.08, 34.35], [38.7, 34.82], [38.42, 35.43], [38.44, 35.4], [38.8, 35.9], [38.92, 35.9], [39.0, 36.15], [39.44, 36.69], [39.68, 36.33], [39.68, 36.22], [39.74, 36.22], [39.74, 36.15], [39.8, 36.22], [39.94, 36.12], [40.16, 36.12]] });
 Object.assign(units.find((u) => u.code === 'C1-15A'), { poly: [[67.88, 39.35], [67.62, 39.71], [67.58, 39.71], [67.46, 39.93], [67.42, 39.93], [67.4, 40.0], [67.2, 40.22], [66.88, 40.68], [67.02, 41.08], [67.04, 40.97], [67.08, 41.01], [67.1, 41.08], [67.06, 41.19], [67.22, 41.58], [67.3, 41.51], [67.38, 41.33], [67.48, 41.26], [67.62, 41.01], [67.6, 40.94], [67.66, 40.83], [67.68, 40.9], [67.86, 40.68], [67.84, 40.65], [67.9, 40.61], [68.02, 40.36], [68.06, 40.11], [68.02, 40.11], [68.0, 40.04], [68.02, 40.0], [68.06, 40.04], [68.04, 39.82], [68.06, 39.78], [67.94, 39.5], [67.94, 39.42]] });
 
+Object.assign(units.find((u) => u.code === 'QT1-30'), { status: 'sold' });
+
 const unitsLayer = document.getElementById('unitsLayer');
 
 const MAX_SCALE = 6;
@@ -848,7 +850,7 @@ function showUnit(u) {
 function renderUnitList(zoneUnits) {
     const list = document.getElementById('unitList');
     list.innerHTML = zoneUnits.length ? zoneUnits.map((u, i) =>
-        `<button class="unit-row" data-i="${i}"><span class="ur-code">${u.code}</span><span class="ur-type">${u.type}</span><span class="ur-price">${fmtBillion(u.price)}</span></button>`
+        `<button class="unit-row${u.status === 'sold' ? ' sold' : ''}" data-i="${i}"><span class="ur-code">${u.code}${u.status === 'sold' ? ' <em class="ur-sold">ĐÃ BÁN</em>' : ''}</span><span class="ur-type">${u.type}</span><span class="ur-price">${fmtBillion(u.price)}</span></button>`
     ).join('') : '<p class="note">Khu này chưa có căn trong giỏ hàng.</p>';
     list.querySelectorAll('.unit-row').forEach((btn) => {
         btn.addEventListener('click', () => showUnit(zoneUnits[Number(btn.dataset.i)]));

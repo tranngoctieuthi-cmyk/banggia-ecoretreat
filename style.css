@@ -459,3 +459,11 @@ body.qs-open { overflow: hidden; }
 }
 .controls button:hover { background: #3c7a66; }
 .controls button:active { transform: scale(0.95); }
+
+/* Căn đã bán */
+.lot-poly.sold { fill: rgba(120, 120, 120, 0.55); stroke: #6b6b6b; }
+.unit.lot-label.sold { background: #7a7a7a; border-color: #5a5a5a; }
+.unit.lot-label.sold .lp { display: none; }
+.unit-row.sold { opacity: 0.6; }
+.unit-row.sold .ur-price { text-decoration: line-through; }
+.ur-sold { font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: #7a7a7a; border-radius: 4px; padding: 2px 6px; margin-left: 6px; vertical-align: middle; }
